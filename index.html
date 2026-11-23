@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="HR Design Group brings architectural design, 3D visualization and architectural education together.">
+
+<title>HR Design Group | Design. Create. Inspire.</title>
+
+<!-- SOCIAL SHARING PREVIEW -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HR Design Group">
+<meta property="og:title" content="HR Design Group | Design. Create. Inspire.">
+<meta property="og:description" content="Architectural design, 3D visualization and professional architectural education by HR Design Group.">
+<meta property="og:url" content="https://hr-design-group.netlify.app/">
+<meta property="og:image" content="https://hr-design-group.netlify.app/hr-logo.png">
+<meta property="og:image:secure_url" content="https://hr-design-group.netlify.app/hr-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="HR Design Group - Design. Create. Inspire.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HR Design Group | Design. Create. Inspire.">
+<meta name="twitter:description" content="Architectural design, 3D visualization and professional architectural education.">
+<meta name="twitter:image" content="https://hr-design-group.netlify.app/hr-logo.png">
+
+<link rel="canonical" href="https://hr-design-group.netlify.app/">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --gold: #d4af37;
+    --dark: #080808;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+    line-height: 1.7;
+}
+
+a { text-decoration: none; }
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 110px;
+    padding: 15px 6%;
+    background: #080808;
+    border-bottom: 1px solid #554315;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* BUILT-IN VECTOR LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 210px;
+    min-height: 75px;
+}
+
+.logo svg {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    overflow: visible;
+}
+
+.menu-btn {
+    font-size: 35px;
+    color: var(--gold);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    font-size: 15px;
+    transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.hero {
+    min-height: 850px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),
+    url("academy-background.jpg") center/cover no-repeat;
+}
+
+.hero-content { max-width: 850px; }
+
+.hero .tagline {
+    color: var(--gold);
+    letter-spacing: 8px;
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.2;
+    margin-bottom: 35px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+    font-size: 22px;
+    color: #ddd;
+    margin-bottom: 45px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 18px 35px;
+    margin: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: black;
+}
+
+.btn-outline {
+    border: 2px solid var(--gold);
+    color: var(--gold);
+}
+
+.btn:hover { transform: translateY(-4px); }
+
+section { padding: 90px 8%; }
+
+.section-title {
+    text-align: center;
+    color: var(--gold);
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    text-align: center;
+    color: #bbb;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.about {
+    text-align: center;
+    background: #101010;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    color: #ccc;
+    font-size: 18px;
+}
+
+.divisions { background: #080808; }
+
+.division-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 30px;
+}
+
+.division-card {
+    background: #151515;
+    border: 1px solid #554315;
+    text-align: center;
+    padding: 35px 25px;
+    transition: .3s;
+}
+
+.division-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.division-card h3 {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.division-card p {
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+.division-card a {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 12px 25px;
+}
+
+.projects { background: #101010; }
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: #181818;
+    border: 1px solid #493a19;
+    overflow: hidden;
+}
+
+.project-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-card h3 {
+    color: var(--gold);
+    padding: 18px;
+}
+
+.project-card p {
+    color: #bbb;
+    padding: 0 18px 20px;
+}
+
+/* FOUNDER */
+
+.founder { background: #080808; }
+
+.founder-card {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: center;
+    background: #151515;
+    border: 1px solid #554315;
+    padding: 30px;
+}
+
+.founder-card img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.founder-info h3 {
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.founder-info .position {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.founder-info p { color: #ccc; }
+
+/* TEAM */
+
+.team-section { background: #101010; }
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: #171717;
+    border: 1px solid #554315;
+    overflow: hidden;
+    text-align: center;
+    transition: .3s;
+}
+
+.team-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.team-photo {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    background: #222;
+}
+
+.team-info { padding: 24px 20px 28px; }
+
+.team-info h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.team-position {
+    color: #d4af37;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.team-biography {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.team-status {
+    text-align: center;
+    color: #aaa;
+    padding: 30px 10px;
+}
+
+.team-status.error { color: #ff7777; }
+
+/* VALUES */
+
+.values {
+    background: #080808;
+    text-align: center;
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.value-card {
+    padding: 30px 20px;
+    background: #181818;
+    border-bottom: 3px solid var(--gold);
+}
+
+.value-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.value-card p { color: #bbb; }
+
+/* CONTACT */
+
+.contact {
+    background:
+    linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.92)),
+    url("academy-background.jpg") center/cover;
+    text-align: center;
+}
+
+.contact p {
+    color: #ccc;
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.contact a { color: var(--gold); }
+
+.contact-form {
+    max-width: 750px;
+    margin: 45px auto 35px;
+    padding: 30px;
+    background: #131313;
+    border: 1px solid #554315;
+    text-align: left;
+}
+
+.contact-form h3 {
+    color: var(--gold);
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.contact-form label {
+    display: block;
+    color: #ddd;
+    margin: 15px 0 7px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: #080808;
+    color: white;
+    border: 1px solid #554315;
+    border-radius: 3px;
+    font-size: 16px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--gold);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form select option { background: #080808; }
+
+.contact-form button {
+    width: 100%;
+    border: none;
+    margin: 25px 0 0;
+}
+
+#formMessage {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    overflow-wrap: break-word;
+}
+
+footer {
+    padding: 35px 7%;
+    text-align: center;
+    background: #050505;
+    border-top: 1px solid #554315;
+}
+
+footer p {
+    color: #888;
+    margin: 8px 0;
+}
+
+.admin-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 22px;
+    border: 1px solid #806526;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.admin-link:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 850px) {
+
+    .menu-btn { display: block; }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 110px;
+        left: 0;
+        width: 100%;
+        background: #080808;
+        border-bottom: 2px solid var(--gold);
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+    }
+
+    nav.active { display: flex; }
+
+    .hero {
+        min-height: 750px;
+        padding: 80px 6%;
+    }
+
+    .hero .tagline {
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    .hero p { font-size: 18px; }
+
+    .founder-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .founder-card img {
+        max-width: 300px;
+        margin: auto;
+    }
+
+    .contact-form { padding: 20px; }
+
+    .team-photo { height: 300px; }
+}
+
+@media(max-width: 480px) {
+    .section-title { font-size: 30px; }
+    section { padding: 65px 6%; }
+    .hero h1 { font-size: 42px; }
+    .hero .tagline { letter-spacing: 3px; }
+    .btn { font-size: 16px; padding: 15px 22px; }
+
+    header {
+        padding: 12px 5%;
+        min-height: 100px;
+    }
+
+    .logo {
+        width: 175px;
+    }
+
+    nav {
+        top: 100px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- BUILT-IN HR DESIGN GROUP LOGO -->
+    <a href="index.html" class="logo" aria-label="HR Design Group Home">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 440 150"
+             role="img"
+             aria-label="HR Design Group">
+
+            <defs>
+                <linearGradient id="goldGradient"
+                    x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f7e29a"/>
+                    <stop offset="45%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#99751c"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Architectural skyline -->
+            <g fill="url(#goldGradient)" stroke="#d4af37" stroke-width="1">
+
+                <path d="M20 65 L20 20 L48 20 L48 65 Z"/>
+                <path d="M48 65 L48 8 L73 8 L73 65 Z"/>
+                <path d="M73 65 L73 30 L96 30 L96 65 Z"/>
+
+                <path d="M20 20 L34 8 L48 20 Z"/>
+                <path d="M48 8 L60 0 L73 8 Z"/>
+
+            </g>
+
+            <!-- Building windows -->
+            <g fill="#080808">
+                <rect x="27" y="28" width="5" height="7"/>
+                <rect x="38" y="28" width="5" height="7"/>
+                <rect x="27" y="42" width="5" height="7"/>
+                <rect x="38" y="42" width="5" height="7"/>
+
+                <rect x="55" y="17" width="5" height="7"/>
+                <rect x="65" y="17" width="4" height="7"/>
+                <rect x="55" y="30" width="5" height="7"/>
+                <rect x="65" y="30" width="4" height="7"/>
+                <rect x="55" y="43" width="5" height="7"/>
+                <rect x="65" y="43" width="4" height="7"/>
+
+                <rect x="81" y="38" width="5" height="7"/>
+                <rect x="81" y="50" width="5" height="7"/>
+            </g>
+
+            <!-- HR monogram -->
+            <text x="112" y="91"
+                font-family="Georgia,serif"
+                font-size="82"
+                font-weight="bold"
+                letter-spacing="-5"
+                fill="url(#goldGradient)">HR</text>
+
+            <!-- Divider -->
+            <line x1="112" y1="103" x2="405" y2="103"
+                stroke="#d4af37" stroke-width="1.5"/>
+
+            <!-- Brand name -->
+            <text x="115" y="124"
+                font-family="Arial,sans-serif"
+                font-size="18"
+                letter-spacing="4"
+                fill="#d4af37">DESIGN GROUP</text>
+
+            <!-- Tagline -->
+            <text x="115" y="142"
+                font-family="Arial,sans-serif"
+                font-size="10"
+                letter-spacing="2.4"
+                fill="#ffffff">DESIGN • CREATE • INSPIRE</text>
+
+        </svg>
+
+    </a>
+
+    <button class="menu-btn" id="menuBtn"
+            aria-label="Open navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#divisions">Our Divisions</a>
+        <a href="#projects">Projects</a>
+        <a href="#founder">Founder</a>
+        <a href="#team">Our Team</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tagline">DESIGN. CREATE. INSPIRE.</div>
+
+        <h1>Welcome to <span>HR Design Group</span></h1>
+
+        <p>
+            Bringing architectural creativity, innovative design,
+            realistic 3D visualization and professional architectural
+            education together under one brand.
+        </p>
+
+        <a href="#divisions" class="btn btn-gold">
+            Explore Our Divisions
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+            Contact Us
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <h2 class="section-title">About HR Design Group</h2>
+
+    <p>
+        HR Design Group is a creative architectural brand bringing
+        together architectural design, 3D visualization and
+        professional architectural education.
+
+        We are committed to transforming ideas into meaningful
+        designs, creating realistic visual experiences and
+        developing the next generation of architectural designers.
+    </p>
+</section>
+
+<!-- DIVISIONS -->
+
+<section class="divisions" id="divisions">
+    <h2 class="section-title">Our Divisions</h2>
+
+    <p class="section-intro">
+        Explore the different divisions of HR Design Group.
+    </p>
+
+    <div class="division-grid">
+
+        <div class="division-card">
+            <h3>HR Architectz</h3>
+
+            <p>
+                Architectural design, building planning,
+                3D visualization and creative design solutions.
+            </p>
+
+            <a href="architectz.html">Explore HR Architectz</a>
+        </div>
+
+        <div class="division-card">
+            <h3>HR Design Academy</h3>
+
+            <p>
+                Online architectural software education,
+                with professional training in Revit and Lumion.
+            </p>
+
+            <a href="academy.html">Explore Academy</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+    <h2 class="section-title">Our Projects</h2>
+
+    <p class="section-intro">
+        A selection of architectural design works from HR Architectz.
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <img src="exterior-design.jpg" alt="Architectural exterior design">
+            <h3>Exterior Design</h3>
+            <p>Architectural exterior visualization.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="interior-design.png" alt="Architectural interior design">
+            <h3>Interior Design</h3>
+            <p>Interior design and visualization.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="landscape-design.png" alt="Architectural landscape design">
+            <h3>Landscape Design</h3>
+            <p>Landscape and outdoor design concepts.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOUNDER -->
+
+<section class="founder" id="founder">
+    <h2 class="section-title">Meet Our Founder</h2>
+
+    <p class="section-intro">
+        The person behind the vision of HR Design Group.
+    </p>
+
+    <div class="founder-card">
+
+        <img
+            id="founderPhoto"
+            src="https://vusdfdgsvzyopzhfphed.supabase.co/storage/v1/object/public/hr-website-images/founder.png"
+            alt="Harrison Lawson">
+
+        <div class="founder-info">
+
+            <h3 id="founderName">Harrison Lawson</h3>
+
+            <div class="position" id="founderPosition">
+                Founder &amp; CEO
+            </div>
+
+            <p id="founderQualification">
+                B.Sc. in Architecture
+            </p>
+
+            <br>
+
+            <p id="founderBiography">
+                Harrison Lawson is the founder of HR Design Group,
+                a creative brand focused on architectural design,
+                3D visualization and architectural education.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- TEAM MEMBERS -->
+
+<section class="team-section" id="team">
+
+    <h2 class="section-title">Meet Our Team</h2>
+
+    <p class="section-intro">
+        Meet the talented individuals working together
+        to bring the vision of HR Design Group to life.
+    </p>
+
+    <div class="team-grid" id="teamGrid">
+
+        <p class="team-status" id="teamMessage">
+            Loading our team members...
+        </p>
+
+    </div>
+
+</section>
+
+<!-- VALUES -->
+
+<section class="values">
+    <h2 class="section-title">Our Core Values</h2>
+
+    <div class="value-grid">
+
+        <div class="value-card">
+            <h3>Creativity</h3>
+            <p>We turn ideas into meaningful designs.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Innovation</h3>
+            <p>We embrace new ideas and technologies.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Excellence</h3>
+            <p>We strive for quality in every project.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Education</h3>
+            <p>We empower people through knowledge.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Contact HR Design Group</h2>
+
+    <p>
+        Have a project, collaboration or learning enquiry?
+        We would love to hear from you.
+    </p>
+
+    <p>
+        Email:
+        <a href="mailto:hr.architects06@gmail.com">
+            hr.architects06@gmail.com
+        </a>
+    </p>
+
+    <p>
+        WhatsApp:
+        <a href="https://wa.me/2349011921245" target="_blank" rel="noopener">
+            +234 901 192 1245
+        </a>
+    </p>
+
+    <!-- ENQUIRY FORM -->
+
+    <form class="contact-form" id="enquiryForm">
+
+        <h3>Send Us an Enquiry</h3>
+
+        <label for="full_name">Full Name *</label>
+        <input type="text" id="full_name" name="full_name"
+               placeholder="Enter your full name" required>
+
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label for="phone">Phone / WhatsApp</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="Enter your phone number">
+
+        <label for="enquiry_type">Enquiry Type</label>
+        <select id="enquiry_type" name="enquiry_type">
+            <option value="General">General</option>
+            <option value="Architectural Design">Architectural Design</option>
+            <option value="3D Visualization">3D Visualization</option>
+            <option value="Revit Training">Revit Training</option>
+            <option value="Lumion Training">Lumion Training</option>
+            <option value="Collaboration">Collaboration</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject"
+               placeholder="What is your enquiry about?">
+
+        <label for="message">Message *</label>
+        <textarea id="message" name="message"
+                  placeholder="Write your message here..."
+                  required></textarea>
+
+        <button type="submit" class="btn btn-gold" id="submitBtn">
+            Submit Enquiry
+        </button>
+
+        <div id="formMessage" role="status" aria-live="polite"></div>
+
+    </form>
+
+    <a href="https://wa.me/2349011921245"
+       target="_blank"
+       rel="noopener"
+       class="btn btn-gold">
+        Chat With Us on WhatsApp
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span> HR Design Group.
+        All Rights Reserved.
+    </p>
+
+    <p>DESIGN. CREATE. INSPIRE.</p>
+
+    <a href="admin.html" class="admin-link">
+        ADMIN LOGIN
+    </a>
+
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", function() {
+    const isOpen = navigation.classList.toggle("active");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navigation.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// AUTOMATIC YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+    "https://vusdfdgsvzyopzhfphed.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_f-7DZA4zTO6jcZDxyUpxEg_zwposACV";
+
+// REQUEST TIMEOUT WRAPPER
+
+async function fetchWithTimeout(url, options = {}) {
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    try {
+        return await fetch(url, {
+            ...options,
+            signal: controller.signal
+        });
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+// CREATE SUPABASE CLIENT
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+        global: {
+            fetch: fetchWithTimeout
+        }
+    }
+);
+
+// LOAD TEAM MEMBERS
+
+async function loadTeamMembers() {
+
+    const teamGrid = document.getElementById("teamGrid");
+
+    teamGrid.replaceChildren();
+
+    const loadingMessage = document.createElement("p");
+    loadingMessage.className = "team-status";
+    loadingMessage.textContent = "Loading our team members...";
+
+    teamGrid.appendChild(loadingMessage);
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("team_members")
+            .select("id, full_name, position, biography, photo_url, display_order")
+            .eq("is_active", true)
+            .order("display_order", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        teamGrid.replaceChildren();
+
+        if (!data || data.length === 0) {
+
+            const emptyMessage = document.createElement("p");
+
+            emptyMessage.className = "team-status";
+
+            emptyMessage.textContent =
+                "Our team information will be available soon.";
+
+            teamGrid.appendChild(emptyMessage);
+
+            return;
+        }
+
+        data.forEach(function(member) {
+
+            const card = document.createElement("div");
+            card.className = "team-card";
+
+            // PROFILE PHOTO
+
+            const photo = document.createElement("img");
+
+            photo.className = "team-photo";
+            photo.alt = member.full_name || "Team member";
+            photo.loading = "lazy";
+
+            if (member.photo_url) {
+
+                photo.src = member.photo_url;
+
+                photo.onerror = function() {
+                    photo.style.display = "none";
+                };
+
+            } else {
+
+                photo.style.display = "none";
+
+            }
+
+            // TEAM INFORMATION
+
+            const info = document.createElement("div");
+            info.className = "team-info";
+
+            const name = document.createElement("h3");
+
+            name.textContent =
+                member.full_name || "Team Member";
+
+            const position = document.createElement("div");
+
+            position.className = "team-position";
+
+            position.textContent =
+                member.position || "";
+
+            const biography = document.createElement("p");
+
+            biography.className = "team-biography";
+
+            biography.textContent =
+                member.biography || "";
+
+            info.appendChild(name);
+
+            if (member.position) {
+                info.appendChild(position);
+            }
+
+            if (member.biography) {
+                info.appendChild(biography);
+            }
+
+            card.appendChild(photo);
+            card.appendChild(info);
+
+            teamGrid.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Team loading error:", error);
+
+        teamGrid.replaceChildren();
+
+        const errorMessage = document.createElement("p");
+
+        errorMessage.className = "team-status error";
+
+        errorMessage.textContent =
+            "We could not load our team members. Please try again later.";
+
+        teamGrid.appendChild(errorMessage);
+
+    }
+
+}
+
+// LOAD TEAM WHEN PAGE OPENS
+
+loadTeamMembers();
+
+// ENQUIRY FORM SUBMISSION
+
+const enquiryForm = document.getElementById("enquiryForm");
+const formMessage = document.getElementById("formMessage");
+const submitBtn = document.getElementById("submitBtn");
+
+enquiryForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    formMessage.textContent = "";
+    formMessage.style.color = "#d4af37";
+
+    const enquiryData = {
+        full_name: document.getElementById("full_name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim() || null,
+        enquiry_type: document.getElementById("enquiry_type").value,
+        subject: document.getElementById("subject").value.trim() || null,
+        message: document.getElementById("message").value.trim()
+    };
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("enquiries")
+            .insert([enquiryData]);
+
+        if (error) {
+            throw error;
+        }
+
+        formMessage.textContent =
+            "Your enquiry has been sent successfully! We will get back to you.";
+
+        formMessage.style.color = "#d4af37";
+
+        enquiryForm.reset();
+
+    } catch (error) {
+
+        console.error("Enquiry submission error:", error);
+
+        formMessage.textContent =
+            "Sorry, your enquiry could not be sent. Please try again or contact us on WhatsApp.";
+
+        formMessage.style.color = "#ff6b6b";
+
+    } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Enquiry";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="HR Design Academy offers online Autodesk Revit and Lumion training.">
+
+<title>HR Design Academy | Learn. Design. Create.</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --gold: #d4af37;
+  --light-gold: #f4d77b;
+  --black: #080808;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  isolation: isolate;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0,0,0,.76), rgba(0,0,0,.86)),
+    url("academy-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(5,5,5,.90);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,175,55,.35);
+  padding: 12px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.academy-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  font-size: 13px;
+  color: #eee;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 620px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.78),
+    rgba(0,0,0,.25)
+  );
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.12;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 620px;
+  color: #eee;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--gold);
+  color: #080808;
+  border: 1px solid var(--gold);
+  font-weight: bold;
+  margin: 5px 8px 5px 0;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 10px 0;
+}
+
+.section-heading h2 span {
+  color: var(--gold);
+}
+
+.section-heading p {
+  color: #ccc;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-content h2 {
+  font-size: 34px;
+  line-height: 1.3;
+  margin: 15px 0 20px;
+}
+
+.about-content h2 span {
+  color: var(--gold);
+}
+
+.about-content p {
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+.about-panel {
+  min-height: 300px;
+  padding: 35px;
+  border: 1px solid rgba(212,175,55,.65);
+  background: linear-gradient(
+    135deg,
+    rgba(30,23,9,.94),
+    rgba(8,8,8,.92)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-panel h3 {
+  color: var(--gold);
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.about-panel p {
+  color: #ddd;
+}
+
+/* COURSE CATEGORIES */
+
+.courses {
+  background: rgba(5,5,5,.72);
+  border-top: 1px solid rgba(212,175,55,.2);
+  border-bottom: 1px solid rgba(212,175,55,.2);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.category-card {
+  overflow: hidden;
+  background: rgba(17,17,17,.96);
+  border: 1px solid #55431c;
+  transition: .3s;
+}
+
+.category-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.category-visual {
+  height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#18202c,#090909);
+  border-bottom: 1px solid rgba(212,175,55,.4);
+}
+
+.category-visual.lumion {
+  background: linear-gradient(135deg,#554022,#111);
+}
+
+.category-symbol {
+  font-size: 75px;
+  color: var(--gold);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.category-visual small {
+  color: #eee;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.category-info {
+  padding: 28px;
+  text-align: center;
+}
+
+.category-info h3 {
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.category-info p {
+  color: #ccc;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.category-button {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--gold);
+  color: #080808;
+  border: 1px solid var(--gold);
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.category-button:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* EXPANDED COURSE LISTS */
+
+.course-list {
+  display: none;
+  padding: 25px;
+  border-top: 1px solid rgba(212,175,55,.35);
+  background: rgba(5,5,5,.85);
+}
+
+.course-list.open {
+  display: block;
+}
+
+.course-list-heading {
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.course-list-items {
+  display: grid;
+  gap: 18px;
+}
+
+.course-item {
+  background: #141414;
+  border: 1px solid #55431c;
+  overflow: hidden;
+}
+
+.course-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.course-item-content {
+  padding: 20px;
+}
+
+.course-item-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.course-item h4 {
+  color: var(--light-gold);
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.course-item p {
+  color: #ccc;
+  font-size: 14px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.course-item .price {
+  color: var(--light-gold);
+  font-weight: bold;
+}
+
+.enquire-button {
+  display: inline-block;
+  background: var(--gold);
+  color: #080808;
+  padding: 10px 17px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 5px;
+  transition: .3s;
+}
+
+.enquire-button:hover {
+  background: transparent;
+  color: var(--gold);
+  outline: 1px solid var(--gold);
+}
+
+.course-message {
+  color: #ccc;
+  text-align: center;
+  padding: 18px 5px;
+  font-size: 14px;
+}
+
+.course-error {
+  color: #ff9999;
+}
+
+/* LEARNING PROCESS */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step {
+  padding: 28px;
+  background: rgba(15,15,15,.88);
+  border-left: 3px solid var(--gold);
+}
+
+.step-number {
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.step h3 {
+  margin: 10px 0;
+}
+
+.step p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* STUDENT PROJECTS */
+
+.student-work {
+  background: rgba(5,5,5,.72);
+}
+
+.work-placeholder {
+  border: 1px dashed #80682c;
+  background: rgba(15,15,15,.9);
+  padding: 55px 25px;
+  text-align: center;
+}
+
+.work-placeholder h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.work-placeholder p {
+  color: #ccc;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(45,34,12,.94),
+    rgba(5,5,5,.96)
+  );
+  border-top: 1px solid #80682c;
+  border-bottom: 1px solid #80682c;
+}
+
+.cta h2 {
+  font-size: clamp(30px,5vw,45px);
+  margin: 15px 0;
+}
+
+.cta h2 span {
+  color: var(--gold);
+}
+
+.cta p {
+  color: #ddd;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.contact-card {
+  background: rgba(15,15,15,.94);
+  border: 1px solid #55431c;
+  padding: 28px;
+}
+
+.contact-card h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.contact-card p {
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+  background: rgba(0,0,0,.96);
+  padding: 40px 8%;
+  text-align: center;
+  border-top: 1px solid #55431c;
+}
+
+footer h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 5px;
+}
+
+.footer-links {
+  margin: 18px 0;
+}
+
+.footer-links a {
+  color: var(--gold);
+  margin: 0 10px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .hero {
+    min-height: 520px;
+    padding: 75px 7%;
+  }
+
+  section {
+    padding: 65px 7%;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-visual {
+    height: 190px;
+  }
+
+  .academy-logo {
+    width: 65px;
+    height: 65px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .category-info {
+    padding: 23px;
+  }
+
+  .course-list {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <a href="index.html" class="logo">
+    <img
+      src="academy-logo.jpg"
+      alt="HR Design Academy Official Logo"
+      class="academy-logo">
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="architectz.html">HR Architectz</a>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#learning">Learning</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="tag">
+      Welcome to HR Design Academy
+    </div>
+
+    <h1>
+      Learn Skills.<br>
+      <span>Design the Future.</span>
+    </h1>
+
+    <p>
+      Build your architectural skills through focused
+      online training in Autodesk Revit and Lumion.
+      Learn, practise and bring your design ideas to life.
+    </p>
+
+    <a class="btn"
+       href="https://wa.me/2349011921245?text=Hello%20HR%20Design%20Academy.%20I%20want%20to%20learn%20about%20your%20online%20courses.">
+      Start Learning
+    </a>
+
+    <a class="btn btn-outline" href="#courses">
+      Explore Courses
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="about-grid">
+
+    <div class="about-content">
+
+      <div class="tag">About the Academy</div>
+
+      <h2>
+        Building the Next Generation of
+        <span>Designers</span>
+      </h2>
+
+      <p>
+        HR Design Academy is the educational arm of HR Design Group,
+        created to help aspiring architects, students and creative
+        individuals develop practical architectural software skills.
+      </p>
+
+      <p>
+        Through online learning, our goal is to make Revit and
+        Lumion training accessible to learners who want to improve
+        their modelling and visualization abilities.
+      </p>
+
+      <p>
+        We believe every great designer starts with learning,
+        practice and creativity.
+      </p>
+
+    </div>
+
+    <div class="about-panel">
+
+      <h3>Our Mission</h3>
+
+      <p>
+        To empower aspiring designers with practical knowledge
+        and digital skills to model, visualize and communicate
+        outstanding architectural ideas.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COURSES -->
+
+<section class="courses" id="courses">
+
+  <div class="section-heading">
+
+    <div class="tag">Our Online Courses</div>
+
+    <h2>
+      Master <span>Revit & Lumion</span>
+    </h2>
+
+    <p>
+      Choose your preferred software and explore the
+      available courses offered by HR Design Academy.
+    </p>
+
+  </div>
+
+  <div class="category-grid">
+
+    <!-- REVIT CATEGORY -->
+
+    <div class="category-card">
+
+      <div class="category-visual">
+
+        <div class="category-symbol">R</div>
+
+        <small>AUTODESK REVIT</small>
+
+      </div>
+
+      <div class="category-info">
+
+        <h3>Autodesk Revit</h3>
+
+        <p>
+          Explore our Revit training courses, from
+          architectural modelling to professional BIM documentation.
+        </p>
+
+        <button
+          class="category-button"
+          id="revitButton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="revitList">
+          Explore Revit Courses
+        </button>
+
+      </div>
+
+      <div class="course-list" id="revitList">
+
+        <h3 class="course-list-heading">
+          Available Revit Courses
+        </h3>
+
+        <div class="course-list-items" id="revitCourses">
+          <p class="course-message">Loading Revit courses...</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LUMION CATEGORY -->
+
+    <div class="category-card">
+
+      <div class="category-visual lumion">
+
+        <div class="category-symbol">L</div>
+
+        <small>LUMION VISUALIZATION</small>
+
+      </div>
+
+      <div class="category-info">
+
+        <h3>Lumion</h3>
+
+        <p>
+          Explore our Lumion training courses covering
+          architectural rendering and realistic visualization.
+        </p>
+
+        <button
+          class="category-button"
+          id="lumionButton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="lumionList">
+          Explore Lumion Courses
+        </button>
+
+      </div>
+
+      <div class="course-list" id="lumionList">
+
+        <h3 class="course-list-heading">
+          Available Lumion Courses
+        </h3>
+
+        <div class="course-list-items" id="lumionCourses">
+          <p class="course-message">Loading Lumion courses...</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ONLINE LEARNING -->
+
+<section id="learning">
+
+  <div class="section-heading">
+
+    <div class="tag">Our Learning Approach</div>
+
+    <h2>
+      How Online <span>Learning Works</span>
+    </h2>
+
+    <p>
+      Start your learning journey and develop your skills
+      through a guided online training process.
+    </p>
+
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step">
+
+      <div class="step-number">01</div>
+
+      <h3>Choose Your Course</h3>
+
+      <p>
+        Select a course based on the skills
+        you want to develop.
+      </p>
+
+    </div>
+
+    <div class="step">
+
+      <div class="step-number">02</div>
+
+      <h3>Register Your Interest</h3>
+
+      <p>
+        Contact the Academy to enquire about course details,
+        training arrangements and available learning options.
+      </p>
+
+    </div>
+
+    <div class="step">
+
+      <div class="step-number">03</div>
+
+      <h3>Learn and Practise</h3>
+
+      <p>
+        Follow the online learning process, practise your
+        skills and develop your own architectural projects.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- STUDENT PROJECTS -->
+
+<section class="student-work">
+
+  <div class="section-heading">
+
+    <div class="tag">Creative Development</div>
+
+    <h2>
+      Student <span>Projects</span>
+    </h2>
+
+    <p>
+      A dedicated space to showcase original projects
+      created by HR Design Academy learners.
+    </p>
+
+  </div>
+
+  <div class="work-placeholder">
+
+    <h3>Your Design Journey Starts Here</h3>
+
+    <p>
+      Student projects and real learning achievements
+      will be showcased here as the Academy grows.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+  <div class="tag">
+    Take the Next Step
+  </div>
+
+  <h2>
+    Ready to <span>Start Learning?</span>
+  </h2>
+
+  <p>
+    Improve your architectural modelling and visualization
+    skills with HR Design Academy.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/2349011921245?text=Hello%20HR%20Design%20Academy.%20I%20would%20like%20to%20register%20my%20interest%20in%20online%20training.">
+    Register Your Interest
+  </a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="section-heading">
+
+    <div class="tag">Get In Touch</div>
+
+    <h2>
+      Contact the <span>Academy</span>
+    </h2>
+
+    <p>
+      Have questions about our Revit or Lumion training?
+      Contact us for more information.
+    </p>
+
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+
+      <h3>Email Address</h3>
+
+      <p>hr.architects06@gmail.com</p>
+
+      <a class="btn"
+         href="mailto:hr.architects06@gmail.com">
+        Send Email
+      </a>
+
+    </div>
+
+    <div class="contact-card">
+
+      <h3>WhatsApp</h3>
+
+      <p>09011921245</p>
+
+      <a class="btn"
+         href="https://wa.me/2349011921245">
+        Chat With Us
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h3>HR DESIGN ACADEMY</h3>
+
+  <p>LEARN • DESIGN • CREATE</p>
+
+  <div class="footer-links">
+
+    <a href="index.html">HR Group</a>
+
+    <a href="architectz.html">HR Architectz</a>
+
+    <a href="#courses">Courses</a>
+
+    <a href="#contact">Contact</a>
+
+  </div>
+
+  <p>
+    © 2026 HR Design Group. All Rights Reserved.
+  </p>
+
+  <p>
+    DESIGN. CREATE. INSPIRE.
+  </p>
+
+</footer>
+
+<!-- SUPABASE CONNECTION AND COURSE LOADING -->
+
+<script>
+
+const SUPABASE_URL =
+  "https://vusdfdgsvzyopzhfphed.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_f-7DZA4zTO6jcZDxyUpxEg_zwposACV";
+
+const academyDB = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let publishedCourses = [];
+
+/* LOAD PUBLISHED COURSES */
+
+async function loadAcademyCourses() {
+
+  const revitContainer = document.getElementById("revitCourses");
+  const lumionContainer = document.getElementById("lumionCourses");
+
+  try {
+
+    const { data, error } = await academyDB
+      .from("courses")
+      .select("id, title, software, description, image_url, course_type, price")
+      .eq("is_published", true);
+
+    if (error) {
+      throw error;
+    }
+
+    publishedCourses = data || [];
+
+    displayCourses("revit");
+    displayCourses("lumion");
+
+  } catch (error) {
+
+    console.error("Course loading error:", error);
+
+    revitContainer.innerHTML =
+      '<p class="course-message course-error">Unable to load Revit courses. Please refresh the page.</p>';
+
+    lumionContainer.innerHTML =
+      '<p class="course-message course-error">Unable to load Lumion courses. Please refresh the page.</p>';
+
+  }
+
+}
+
+/* DISPLAY COURSES BY SOFTWARE */
+
+function displayCourses(category) {
+
+  const container = document.getElementById(
+    category + "Courses"
+  );
+
+  const matchingCourses = publishedCourses.filter(course => {
+
+    const software = String(course.software || "").toLowerCase();
+    const title = String(course.title || "").toLowerCase();
+
+    return (
+      software.includes(category) ||
+      title.includes(category)
+    );
+
+  });
+
+  container.innerHTML = "";
+
+  if (matchingCourses.length === 0) {
+
+    container.innerHTML = `
+      <p class="course-message">
+        No published ${category === "revit" ? "Revit" : "Lumion"}
+        courses available at the moment.
+        Please check back soon.
+      </p>
+    `;
+
+    return;
+  }
+
+  matchingCourses.forEach(course => {
+
+    const item = document.createElement("div");
+    item.className = "course-item";
+
+    /* COURSE IMAGE */
+
+    if (course.image_url) {
+
+      const image = document.createElement("img");
+
+      image.src = course.image_url;
+      image.alt = course.title || "Course image";
+      image.loading = "lazy";
+
+      image.onerror = function() {
+        this.style.display = "none";
+      };
+
+      item.appendChild(image);
+
+    }
+
+    /* COURSE DETAILS */
+
+    const content = document.createElement("div");
+    content.className = "course-item-content";
+
+    const label = document.createElement("div");
+    label.className = "course-item-label";
+
+    label.textContent =
+      course.course_type || course.software || "ONLINE COURSE";
+
+    const title = document.createElement("h4");
+    title.textContent = course.title || "Untitled Course";
+
+    const description = document.createElement("p");
+    description.textContent =
+      course.description || "Contact us for more information about this course.";
+
+    content.append(label, title, description);
+
+    /* PRICE */
+
+    if (
+      course.price !== null &&
+      course.price !== undefined &&
+      course.price !== ""
+    ) {
+
+      const price = document.createElement("p");
+      price.className = "price";
+
+      price.textContent =
+        "Price: ₦" +
+        Number(course.price).toLocaleString("en-NG");
+
+      content.appendChild(price);
+
+    }
+
+    /* WHATSAPP ENQUIRY */
+
+    const enquiry = document.createElement("a");
+
+    enquiry.className = "enquire-button";
+
+    enquiry.href =
+      "https://wa.me/2349011921245?text=" +
+      encodeURIComponent(
+        "Hello HR Design Academy. I am interested in " +
+        (course.title || "your course") +
+        ". Please send me more information."
+      );
+
+    enquiry.target = "_blank";
+    enquiry.rel = "noopener noreferrer";
+    enquiry.textContent = "Enquire on WhatsApp";
+
+    content.appendChild(enquiry);
+
+    item.appendChild(content);
+
+    container.appendChild(item);
+
+  });
+
+}
+
+/* OPEN AND CLOSE COURSE LISTS */
+
+function setupCourseToggle(buttonId, listId, categoryName) {
+
+  const button = document.getElementById(buttonId);
+  const list = document.getElementById(listId);
+
+  button.addEventListener("click", function() {
+
+    const isOpen = list.classList.toggle("open");
+
+    button.setAttribute("aria-expanded", String(isOpen));
+
+    button.textContent = isOpen
+      ? "Hide " + categoryName + " Courses"
+      : "Explore " + categoryName + " Courses";
+
+  });
+
+}
+
+setupCourseToggle(
+  "revitButton",
+  "revitList",
+  "Revit"
+);
+
+setupCourseToggle(
+  "lumionButton",
+  "lumionList",
+  "Lumion"
+);
+
+/* START */
+
+loadAcademyCourses();
+
+</script>
+
+</body>
+</html>

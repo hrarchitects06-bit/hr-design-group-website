@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Group | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+:root{--gold:#d4af37;--panel:#191919}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:17px 5%;background:#080808;border-bottom:1px solid #594719;display:flex;align-items:center;gap:12px}
+header img{width:48px;height:48px;object-fit:contain}
+header h2{color:var(--gold);margin:0}
+header small{color:#bbb}
+.container{width:92%;max-width:1100px;margin:25px auto}
+.card{background:var(--panel);padding:22px;border:1px solid #393020;border-radius:12px;margin-bottom:20px}
+h2,h3{color:var(--gold)}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;background:#090909;border:1px solid #514323;color:#fff;border-radius:6px;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{background:var(--gold);color:#111;border:0;padding:11px 17px;border-radius:6px;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#333;color:white}
+button.danger{background:#9d2929;color:white}
+button:disabled{opacity:.5}
+label{color:#ddd;font-size:14px}
+.hidden{display:none!important}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav button{background:#252525;color:white}
+nav button.active{background:var(--gold);color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat{background:#111;padding:18px;border:1px solid #493b1d;border-radius:9px}
+.stat strong{font-size:27px;color:var(--gold);display:block;margin-top:8px}
+.message{padding:12px;border-radius:6px;margin:12px 0;display:none;white-space:pre-wrap}
+.success{display:block;background:#173c25;color:#b9f5c8}
+.error{display:block;background:#481d1d;color:#ffc1c1}
+.member,.project,.course{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #393939}
+.member img,.project img,.course img{width:85px;height:75px;object-fit:cover;border-radius:8px;background:#333}
+.member-info,.project-info,.course-info{flex:1;min-width:0}
+.member-info p,.project-info p,.course-info p{color:#bbb;margin:5px 0;font-size:13px}
+.actions{display:flex;flex-wrap:wrap}
+.preview{width:120px;height:100px;object-fit:cover;border-radius:8px;background:#333;display:none;margin:5px 0 15px}
+.muted{color:#aaa;font-size:13px}
+.active-check{width:auto;margin:0}
+.enquiry-card{background:#111;border:1px solid #393020;border-radius:9px;padding:17px;margin:15px 0}
+.enquiry-card p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:550px){
+.member,.project,.course{align-items:flex-start;flex-wrap:wrap}
+.actions{width:100%}
+header h2{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="hr-logo.png" alt="HR Logo" onerror="this.style.display='none'">
+<div><h2>HR GROUP</h2><small>Administration Dashboard</small></div>
+</header>
+
+<div class="container">
+
+<section id="loginSection" class="card">
+<h2>Admin Login</h2>
+<div id="loginMessage" class="message"></div>
+<label>Email Address</label>
+<input id="loginEmail" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Password">
+<button id="loginBtn" onclick="login()">Login to Dashboard</button>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+<div><h2>Welcome to HR Group</h2><p class="muted">Manage your website content.</p></div>
+<button class="danger" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<nav>
+<button class="active" onclick="showTab('overview',this)">Overview</button>
+<button onclick="showTab('founder',this)">Founder Profile</button>
+<button onclick="showTab('team',this)">Team Members</button>
+<button onclick="showTab('projects',this)">Projects</button>
+<button onclick="showTab('courses',this)">Academy Courses</button>
+<button onclick="showTab('enquiries',this)">Enquiries</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="overviewTab" class="tab">
+<div class="card">
+<h2>Website Overview</h2>
+<div class="grid">
+<div class="stat">Founder<strong id="founderCount">0</strong></div>
+<div class="stat">Team Members<strong id="teamCount">0</strong></div>
+<div class="stat">Projects<strong id="projectCount">0</strong></div>
+<div class="stat">Courses<strong id="courseCount">0</strong></div>
+<div class="stat">Enquiries<strong id="enquiryCount">0</strong></div>
+</div>
+</div>
+</div>
+
+<!-- FOUNDER -->
+<div id="founderTab" class="tab hidden">
+<div class="card">
+<h2>Founder Profile Manager</h2>
+<div id="founderMessage" class="message"></div>
+<label>Full Name</label>
+<input id="founderName" placeholder="Founder name">
+<label>Position</label>
+<input id="founderPosition" placeholder="Founder & CEO">
+<label>Qualification</label>
+<input id="founderQualification" placeholder="B.Sc. in Architecture">
+<label>Biography</label>
+<textarea id="founderBiography" placeholder="Write founder biography"></textarea>
+<label>Founder Photograph</label>
+<input id="founderPhoto" type="file" accept="image/*">
+<img id="founderPreview" class="preview" alt="Founder preview">
+<button id="founderSaveBtn" onclick="saveFounder()">Save Founder Profile</button>
+</div>
+</div>
+
+<!-- TEAM -->
+<div id="teamTab" class="tab hidden">
+<div class="card">
+<h2>Team Members Manager</h2>
+<div id="teamMessage" class="message"></div>
+<input type="hidden" id="teamId">
+<label>Full Name</label>
+<input id="teamName" placeholder="Team member's full name">
+<label>Position</label>
+<input id="teamPosition" placeholder="e.g. Architect">
+<label>Biography</label>
+<textarea id="teamBiography" placeholder="Write biography"></textarea>
+<label>Display Order</label>
+<input id="teamOrder" type="number" min="0" value="1">
+<label>Photograph</label>
+<input id="teamPhoto" type="file" accept="image/*">
+<img id="teamPreview" class="preview" alt="Team preview">
+<label style="display:flex;align-items:center;gap:9px">
+<input id="teamActive" class="active-check" type="checkbox" checked>
+Active — show on website
+</label>
+<button id="teamSaveBtn" onclick="saveTeamMember()">Save Team Member</button>
+<button class="secondary" onclick="clearTeamForm()">Clear Form</button>
+</div>
+
+<div class="card">
+<h2>Our Team</h2>
+<button class="secondary" onclick="loadTeamMembers()">Refresh List</button>
+<div id="teamList">Loading team members...</div>
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projectsTab" class="tab hidden">
+<div class="card">
+<h2>Projects Manager</h2>
+<p class="muted">Showcase your actual architectural designs and completed work.</p>
+<div id="projectMessage" class="message"></div>
+<input type="hidden" id="projectId">
+<label>Project Title</label>
+<input id="projectTitle" placeholder="Enter project title">
+<label>Project Category</label>
+<select id="projectCategory">
+<option value="">Select category</option>
+<option value="Residential">Residential Architecture</option>
+<option value="Commercial">Commercial Architecture</option>
+<option value="Institutional">Institutional Architecture</option>
+<option value="Interior">Interior Design</option>
+<option value="Landscape">Landscape Design</option>
+<option value="3D Visualization">3D Visualization</option>
+<option value="Other">Other</option>
+</select>
+<label>Project Location</label>
+<input id="projectLocation" placeholder="e.g. Yola, Adamawa State">
+<label>Project Description</label>
+<textarea id="projectDescription" placeholder="Describe this architectural project, its concept and design features"></textarea>
+<label>Project Photograph / Render</label>
+<input id="projectPhoto" type="file" accept="image/*">
+<img id="projectPreview" class="preview" alt="Project preview">
+<label>Publication Status</label>
+<select id="projectStatus">
+<option value="draft">Draft — Do not show publicly</option>
+<option value="published">Published — Show on website</option>
+</select>
+<button id="projectSaveBtn" onclick="saveProject()">Save Project</button>
+<button class="secondary" onclick="clearProjectForm()">Clear Form</button>
+</div>
+
+<div class="card">
+<h2>My Architectural Projects</h2>
+<button class="secondary" onclick="loadProjects()">Refresh Projects</button>
+<div id="projectList">Loading projects...</div>
+</div>
+</div>
+
+<!-- ACADEMY COURSES -->
+<div id="coursesTab" class="tab hidden">
+<div class="card">
+<h2>HR Design Academy — Course Manager</h2>
+<p class="muted">Add and manage your online Revit and Lumion courses.</p>
+<div id="courseMessage" class="message"></div>
+<input type="hidden" id="courseId">
+<label>Course Title</label>
+<input id="courseTitle" placeholder="e.g. Complete Revit Architecture Course">
+<label>Software</label>
+<select id="courseSoftware">
+<option value="">Select software</option>
+<option value="Revit">Revit</option>
+<option value="Lumion">Lumion</option>
+</select>
+<label>Course Description</label>
+<textarea id="courseDescription" placeholder="Describe what students will learn in this course"></textarea>
+<label>Course Price</label>
+<input id="coursePrice" type="number" min="0" step="0.01" placeholder="Enter course price">
+<label>Course Type</label>
+<select id="courseType">
+<option value="Online">Online</option>
+</select>
+<label>Course Image</label>
+<input id="coursePhoto" type="file" accept="image/*">
+<img id="coursePreview" class="preview" alt="Course preview">
+<label style="display:flex;align-items:center;gap:9px">
+<input id="coursePublished" class="active-check" type="checkbox">
+Published — show on website
+</label>
+<button id="courseSaveBtn" onclick="saveCourse()">Save Course</button>
+<button class="secondary" onclick="clearCourseForm()">Clear Form</button>
+</div>
+
+<div class="card">
+<h2>My Academy Courses</h2>
+<button class="secondary" onclick="loadCourses()">Refresh Courses</button>
+<div id="courseList">Loading courses...</div>
+</div>
+</div>
+
+<!-- ENQUIRIES -->
+<div id="enquiriesTab" class="tab hidden">
+<div class="card">
+<h2>Enquiries Manager</h2>
+<p class="muted">View and manage messages received from the HR Group website.</p>
+<div id="enquiryMessage" class="message"></div>
+
+<label>Filter by Status</label>
+<select id="enquiryFilter" onchange="loadEnquiries()">
+<option value="">All Enquiries</option>
+<option value="new">New</option>
+<option value="in_progress">In Progress</option>
+<option value="resolved">Resolved</option>
+</select>
+
+<button class="secondary" onclick="loadEnquiries()">Refresh Enquiries</button>
+<div id="enquiryList">Loading enquiries...</div>
+</div>
+</div>
+
+</section>
+</div>
+
+<script>
+// @ts-nocheck
+
+const SUPABASE_URL="https://vusdfdgsvzyopzhfphed.supabase.co";
+const SUPABASE_KEY="sb_publishable_f-7DZA4zTO6jcZDxyUpxEg_zwposACV";
+const BUCKET="hr-website-images";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentFounderId=null;
+let currentTeamMembers=[];
+let currentProjects=[];
+let currentCourses=[];
+let currentEnquiries=[];
+
+function message(id,text,type){
+const el=document.getElementById(id);
+el.textContent=text;
+el.className="message "+type;
+}
+
+function clearMessage(id){
+const el=document.getElementById(id);
+if(!el)return;
+el.textContent="";
+el.className="message";
+}
+
+function showTab(name,button){
+document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
+document.getElementById(name+"Tab").classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+if(name==="team")loadTeamMembers();
+if(name==="founder")loadFounder();
+if(name==="projects")loadProjects();
+if(name==="courses")loadCourses();
+if(name==="enquiries")loadEnquiries();
+if(name==="overview")loadCounts();
+}
+
+async function login(){
+const btn=document.getElementById("loginBtn");
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+clearMessage("loginMessage");
+if(!email||!password){
+message("loginMessage","Enter email and password.","error");
+return;
+}
+btn.disabled=true;
+try{
+const {data,error}=await client.auth.signInWithPassword({email,password});
+if(error)throw error;
+await openDashboard(data.session);
+}catch(error){
+message("loginMessage",error.message,"error");
+}
+finally{btn.disabled=false;}
+}
+
+async function openDashboard(session){
+const {data,error}=await client.from("admin_profiles")
+.select("user_id,full_name,role")
+.eq("user_id",session.user.id).eq("role","admin").maybeSingle();
+if(error)throw error;
+if(!data){
+await client.auth.signOut();
+throw new Error("This account is not authorised.");
+}
+document.getElementById("loginSection").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+await loadFounder();
+await loadTeamMembers();
+await loadProjects();
+await loadCourses();
+await loadEnquiries();
+await loadCounts();
+}
+
+async function logout(){
+await client.auth.signOut();
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("loginSection").classList.remove("hidden");
+}
+
+async function uploadPhoto(file,folder){
+if(!file)return null;
+if(!file.type.startsWith("image/"))throw new Error("Select an image file.");
+if(file.size>5*1024*1024)throw new Error("Image must be 5MB or smaller.");
+const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+const path=folder+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+const {error}=await client.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false});
+if(error)throw error;
+return client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+function previewFile(input,id){
+const file=input.files[0];
+if(!file)return;
+const img=document.getElementById(id);
+if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+alert("Choose an image no larger than 5MB.");
+input.value="";
+return;
+}
+img.src=URL.createObjectURL(file);
+img.style.display="block";
+}
+
+["founderPhoto","teamPhoto","projectPhoto","coursePhoto"].forEach(id=>{
+document.getElementById(id).addEventListener("change",function(){
+previewFile(this,
+id==="founderPhoto"?"founderPreview":
+id==="teamPhoto"?"teamPreview":
+id==="projectPhoto"?"projectPreview":"coursePreview");
+});
+});
+
+// FOUNDER
+
+async function loadFounder(){
+clearMessage("founderMessage");
+try{
+const {data,error}=await client.from("founder").select("*")
+.order("updated_at",{ascending:false}).limit(1).maybeSingle();
+if(error)throw error;
+if(!data){currentFounderId=null;return;}
+currentFounderId=data.id;
+document.getElementById("founderName").value=data.full_name||"";
+document.getElementById("founderPosition").value=data.position||"";
+document.getElementById("founderQualification").value=data.qualification||"";
+document.getElementById("founderBiography").value=data.biography||"";
+const p=document.getElementById("founderPreview");
+if(data.photo_url){p.src=data.photo_url;p.style.display="block";}
+else p.style.display="none";
+}catch(error){
+message("founderMessage",error.message,"error");
+}
+}
+
+async function saveFounder(){
+const btn=document.getElementById("founderSaveBtn");
+btn.disabled=true;
+try{
+const record={
+full_name:document.getElementById("founderName").value.trim(),
+position:document.getElementById("founderPosition").value.trim(),
+qualification:document.getElementById("founderQualification").value.trim(),
+biography:document.getElementById("founderBiography").value.trim(),
+is_published:true,
+updated_at:new Date().toISOString()
+};
+if(!record.full_name)throw new Error("Enter founder's name.");
+const file=document.getElementById("founderPhoto").files[0];
+if(file)record.photo_url=await uploadPhoto(file,"founder");
+const result=currentFounderId
+?await client.from("founder").update(record).eq("id",currentFounderId).select().single()
+:await client.from("founder").insert(record).select().single();
+if(result.error)throw result.error;
+currentFounderId=result.data.id;
+document.getElementById("founderPhoto").value="";
+message("founderMessage","Founder profile saved successfully.","success");
+await loadFounder();await loadCounts();
+}catch(error){
+message("founderMessage",error.message,"error");
+}
+finally{btn.disabled=false;}
+}
+
+// TEAM
+
+async function loadTeamMembers(){
+const list=document.getElementById("teamList");
+list.textContent="Loading team members...";
+try{
+const {data,error}=await client.from("team_members").select("*")
+.order("display_order",{ascending:true}).order("created_at",{ascending:false});
+if(error)throw error;
+currentTeamMembers=data||[];
+list.replaceChildren();
+if(!currentTeamMembers.length)list.textContent="No team members added yet.";
+currentTeamMembers.forEach(m=>{
+const item=document.createElement("div");item.className="member";
+const img=document.createElement("img");img.alt="Team photograph";
+if(m.photo_url)img.src=m.photo_url;else img.style.visibility="hidden";
+const info=document.createElement("div");info.className="member-info";
+const name=document.createElement("strong");name.textContent=m.full_name||"Unnamed";
+const pos=document.createElement("p");pos.textContent=m.position||"No position";
+const status=document.createElement("p");status.textContent=(m.is_active?"Active":"Inactive")+" • Order: "+(m.display_order??0);
+info.append(name,pos,status);item.append(img,info);
+const actions=document.createElement("div");actions.className="actions";
+const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editTeamMember(m.id);
+const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=m.is_active?"Deactivate":"Activate";toggle.onclick=()=>toggleTeamMember(m.id,m.is_active);
+const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>deleteTeamMember(m.id);
+actions.append(edit,toggle,del);item.append(actions);list.append(item);
+});
+document.getElementById("teamCount").textContent=currentTeamMembers.length;
+}catch(error){
+list.textContent="Could not load team members: "+error.message;
+}
+}
+
+function editTeamMember(id){
+const m=currentTeamMembers.find(x=>x.id===id);if(!m)return;
+document.getElementById("teamId").value=m.id;
+document.getElementById("teamName").value=m.full_name||"";
+document.getElementById("teamPosition").value=m.position||"";
+document.getElementById("teamBiography").value=m.biography||"";
+document.getElementById("teamOrder").value=m.display_order??0;
+document.getElementById("teamActive").checked=!!m.is_active;
+document.getElementById("teamPhoto").value="";
+const p=document.getElementById("teamPreview");
+if(m.photo_url){p.src=m.photo_url;p.style.display="block";}else p.style.display="none";
+document.getElementById("teamSaveBtn").textContent="Update Team Member";
+}
+
+function clearTeamForm(){
+["teamId","teamName","teamPosition","teamBiography","teamPhoto"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("teamOrder").value="1";
+document.getElementById("teamActive").checked=true;
+document.getElementById("teamPreview").style.display="none";
+document.getElementById("teamSaveBtn").textContent="Save Team Member";
+}
+
+async function saveTeamMember(){
+const btn=document.getElementById("teamSaveBtn");btn.disabled=true;
+try{
+const id=document.getElementById("teamId").value;
+const record={
+full_name:document.getElementById("teamName").value.trim(),
+position:document.getElementById("teamPosition").value.trim(),
+biography:document.getElementById("teamBiography").value.trim(),
+display_order:Number(document.getElementById("teamOrder").value)||0,
+is_active:document.getElementById("teamActive").checked
+};
+if(!record.full_name)throw new Error("Enter the team member's name.");
+if(record.display_order<0)throw new Error("Display order cannot be negative.");
+const file=document.getElementById("teamPhoto").files[0];
+if(file)record.photo_url=await uploadPhoto(file,"team");
+const result=id
+?await client.from("team_members").update(record).eq("id",id).select().single()
+:await client.from("team_members").insert(record).select().single();
+if(result.error)throw result.error;
+message("teamMessage",id?"Team member updated.":"Team member added successfully.","success");
+clearTeamForm();await loadTeamMembers();await loadCounts();
+}catch(error){
+message("teamMessage",error.message,"error");
+}
+finally{btn.disabled=false;}
+}
+
+async function toggleTeamMember(id,active){
+if(!confirm("Change this team member's active status?"))return;
+try{
+const {error}=await client.from("team_members").update({is_active:!active}).eq("id",id);
+if(error)throw error;
+message("teamMessage","Team member status updated.","success");
+await loadTeamMembers();await loadCounts();
+}catch(error){
+message("teamMessage",error.message,"error");
+}
+}
+
+async function deleteTeamMember(id){
+if(!confirm("Permanently delete this team member?"))return;
+try{
+const {error}=await client.from("team_members").delete().eq("id",id);
+if(error)throw error;
+message("teamMessage","Team member deleted.","success");
+if(document.getElementById("teamId").value===id)clearTeamForm();
+await loadTeamMembers();await loadCounts();
+}catch(error){
+message("teamMessage",error.message,"error");
+}
+}
+
+// PROJECTS
+
+async function loadProjects(){
+const list=document.getElementById("projectList");
+list.textContent="Loading projects...";
+try{
+const {data,error}=await client.from("projects").select("*").order("created_at",{ascending:false});
+if(error)throw error;
+currentProjects=data||[];
+list.replaceChildren();
+if(!currentProjects.length)list.textContent="No projects added yet. Add your first architectural project above.";
+currentProjects.forEach(p=>{
+const item=document.createElement("div");item.className="project";
+const img=document.createElement("img");img.alt="Project image";
+if(p.image_url)img.src=p.image_url;else img.style.visibility="hidden";
+const info=document.createElement("div");info.className="project-info";
+const title=document.createElement("strong");title.textContent=p.title||"Untitled project";
+const category=document.createElement("p");category.textContent=(p.category||"Uncategorised")+" • "+(p.location||"Location not specified");
+const status=document.createElement("p");status.textContent="Status: "+(p.status||"draft");
+info.append(title,category,status);item.append(img,info);
+const actions=document.createElement("div");actions.className="actions";
+const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editProject(p.id);
+const publish=document.createElement("button");publish.className="secondary";publish.textContent=p.status==="published"?"Unpublish":"Publish";publish.onclick=()=>toggleProjectStatus(p.id,p.status);
+const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>deleteProject(p.id);
+actions.append(edit,publish,del);item.append(actions);list.append(item);
+});
+document.getElementById("projectCount").textContent=currentProjects.length;
+}catch(error){
+list.textContent="Could not load projects: "+error.message;
+}
+}
+
+function editProject(id){
+const p=currentProjects.find(x=>x.id===id);if(!p)return;
+document.getElementById("projectId").value=p.id;
+document.getElementById("projectTitle").value=p.title||"";
+document.getElementById("projectCategory").value=p.category||"";
+document.getElementById("projectLocation").value=p.location||"";
+document.getElementById("projectDescription").value=p.description||"";
+document.getElementById("projectStatus").value=p.status||"draft";
+document.getElementById("projectPhoto").value="";
+const preview=document.getElementById("projectPreview");
+if(p.image_url){preview.src=p.image_url;preview.style.display="block";}
+else preview.style.display="none";
+document.getElementById("projectSaveBtn").textContent="Update Project";
+document.getElementById("projectsTab").scrollIntoView({behavior:"smooth"});
+}
+
+function clearProjectForm(){
+["projectId","projectTitle","projectLocation","projectDescription","projectPhoto"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("projectCategory").value="";
+document.getElementById("projectStatus").value="draft";
+document.getElementById("projectPreview").style.display="none";
+document.getElementById("projectSaveBtn").textContent="Save Project";
+}
+
+async function saveProject(){
+const btn=document.getElementById("projectSaveBtn");btn.disabled=true;
+clearMessage("projectMessage");
+try{
+const id=document.getElementById("projectId").value;
+const record={
+title:document.getElementById("projectTitle").value.trim(),
+category:document.getElementById("projectCategory").value,
+location:document.getElementById("projectLocation").value.trim(),
+description:document.getElementById("projectDescription").value.trim(),
+status:document.getElementById("projectStatus").value
+};
+if(!record.title)throw new Error("Enter a project title.");
+if(!record.category)throw new Error("Select a project category.");
+const file=document.getElementById("projectPhoto").files[0];
+if(file)record.image_url=await uploadPhoto(file,"projects");
+const result=id
+?await client.from("projects").update(record).eq("id",id).select().single()
+:await client.from("projects").insert(record).select().single();
+if(result.error)throw result.error;
+message("projectMessage",id?"Project updated successfully.":"Project added successfully.","success");
+clearProjectForm();await loadProjects();await loadCounts();
+}catch(error){
+message("projectMessage",error.message,"error");
+}
+finally{btn.disabled=false;}
+}
+
+async function toggleProjectStatus(id,status){
+const next=status==="published"?"draft":"published";
+try{
+const {error}=await client.from("projects").update({status:next}).eq("id",id);
+if(error)throw error;
+message("projectMessage","Project status changed to "+next+".","success");
+await loadProjects();await loadCounts();
+}catch(error){
+message("projectMessage",error.message,"error");
+}
+}
+
+async function deleteProject(id){
+if(!confirm("Permanently delete this project?"))return;
+try{
+const {error}=await client.from("projects").delete().eq("id",id);
+if(error)throw error;
+message("projectMessage","Project deleted successfully.","success");
+if(document.getElementById("projectId").value===id)clearProjectForm();
+await loadProjects();await loadCounts();
+}catch(error){
+message("projectMessage",error.message,"error");
+}
+}
+
+// COURSES
+
+async function loadCourses(){
+const list=document.getElementById("courseList");
+list.textContent="Loading courses...";
+try{
+const {data,error}=await client.from("courses").select("*").order("created_at",{ascending:false});
+if(error)throw error;
+currentCourses=data||[];
+list.replaceChildren();
+if(!currentCourses.length)list.textContent="No courses added yet. Add your first course above.";
+currentCourses.forEach(c=>{
+const item=document.createElement("div");item.className="course";
+const img=document.createElement("img");img.alt="Course image";
+if(c.image_url)img.src=c.image_url;else img.style.visibility="hidden";
+const info=document.createElement("div");info.className="course-info";
+const title=document.createElement("strong");title.textContent=c.title||"Untitled course";
+const software=document.createElement("p");software.textContent="Software: "+(c.software||"Not specified");
+const price=document.createElement("p");price.textContent="Price: "+(c.price==null?"Not set":Number(c.price).toLocaleString());
+const status=document.createElement("p");status.textContent=(c.is_published?"Published":"Unpublished")+" • "+(c.course_type||"Online");
+info.append(title,software,price,status);item.append(img,info);
+const actions=document.createElement("div");actions.className="actions";
+const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editCourse(c.id);
+const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=c.is_published?"Unpublish":"Publish";toggle.onclick=()=>toggleCourseStatus(c.id,c.is_published);
+const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>deleteCourse(c.id);
+actions.append(edit,toggle,del);item.append(actions);list.append(item);
+});
+document.getElementById("courseCount").textContent=currentCourses.length;
+}catch(error){
+list.textContent="Could not load courses: "+error.message;
+}
+}
+
+function editCourse(id){
+const c=currentCourses.find(x=>x.id===id);if(!c)return;
+document.getElementById("courseId").value=c.id;
+document.getElementById("courseTitle").value=c.title||"";
+document.getElementById("courseSoftware").value=c.software||"";
+document.getElementById("courseDescription").value=c.description||"";
+document.getElementById("coursePrice").value=c.price??"";
+document.getElementById("courseType").value=c.course_type||"Online";
+document.getElementById("coursePublished").checked=!!c.is_published;
+document.getElementById("coursePhoto").value="";
+const preview=document.getElementById("coursePreview");
+if(c.image_url){preview.src=c.image_url;preview.style.display="block";}
+else preview.style.display="none";
+document.getElementById("courseSaveBtn").textContent="Update Course";
+document.getElementById("coursesTab").scrollIntoView({behavior:"smooth"});
+}
+
+function clearCourseForm(){
+["courseId","courseTitle","courseDescription","coursePrice","coursePhoto"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("courseSoftware").value="";
+document.getElementById("courseType").value="Online";
+document.getElementById("coursePublished").checked=false;
+document.getElementById("coursePreview").style.display="none";
+document.getElementById("courseSaveBtn").textContent="Save Course";
+}
+
+async function saveCourse(){
+const btn=document.getElementById("courseSaveBtn");btn.disabled=true;
+clearMessage("courseMessage");
+try{
+const id=document.getElementById("courseId").value;
+const software=document.getElementById("courseSoftware").value;
+const priceValue=document.getElementById("coursePrice").value;
+const record={
+title:document.getElementById("courseTitle").value.trim(),
+software:software,
+description:document.getElementById("courseDescription").value.trim()||null,
+course_type:document.getElementById("courseType").value,
+price:priceValue===""?null:Number(priceValue),
+is_published:document.getElementById("coursePublished").checked
+};
+if(!record.title)throw new Error("Enter a course title.");
+if(!record.software)throw new Error("Select Revit or Lumion.");
+if(priceValue!==""&&(!Number.isFinite(record.price)||record.price<0))throw new Error("Enter a valid course price.");
+const file=document.getElementById("coursePhoto").files[0];
+if(file)record.image_url=await uploadPhoto(file,"courses");
+const result=id
+?await client.from("courses").update(record).eq("id",id).select().single()
+:await client.from("courses").insert(record).select().single();
+if(result.error)throw result.error;
+message("courseMessage",id?"Course updated successfully.":"Course added successfully.","success");
+clearCourseForm();await loadCourses();await loadCounts();
+}catch(error){
+message("courseMessage",error.message,"error");
+}
+finally{btn.disabled=false;}
+}
+
+async function toggleCourseStatus(id,published){
+if(!confirm(published?"Unpublish this course?":"Publish this course?"))return;
+try{
+const {error}=await client.from("courses").update({is_published:!published}).eq("id",id);
+if(error)throw error;
+message("courseMessage","Course publication status updated.","success");
+await loadCourses();await loadCounts();
+}catch(error){
+message("courseMessage",error.message,"error");
+}
+}
+
+async function deleteCourse(id){
+if(!confirm("Permanently delete this course?"))return;
+try{
+const {error}=await client.from("courses").delete().eq("id",id);
+if(error)throw error;
+message("courseMessage","Course deleted successfully.","success");
+if(document.getElementById("courseId").value===id)clearCourseForm();
+await loadCourses();await loadCounts();
+}catch(error){
+message("courseMessage",error.message,"error");
+}
+}
+
+// ENQUIRIES MANAGER
+
+async function loadEnquiries(){
+const list=document.getElementById("enquiryList");
+if(!list)return;
+list.textContent="Loading enquiries...";
+clearMessage("enquiryMessage");
+
+try{
+let query=client.from("enquiries").select("*")
+.order("created_at",{ascending:false});
+
+const filter=document.getElementById("enquiryFilter").value;
+if(filter)query=query.eq("status",filter);
+
+const {data,error}=await query;
+if(error)throw error;
+
+currentEnquiries=data||[];
+list.replaceChildren();
+
+if(!currentEnquiries.length){
+list.textContent="No enquiries found.";
+return;
+}
+
+currentEnquiries.forEach(e=>{
+const item=document.createElement("div");
+item.className="enquiry-card";
+
+const name=document.createElement("h3");
+name.textContent=e.full_name||"Unknown sender";
+
+const email=document.createElement("p");
+email.textContent="Email: "+(e.email||"Not provided");
+
+const phone=document.createElement("p");
+phone.textContent="Phone: "+(e.phone||"Not provided");
+
+const subject=document.createElement("p");
+subject.textContent="Subject: "+(e.subject||"No subject");
+
+const type=document.createElement("p");
+type.textContent="Enquiry Type: "+(e.enquiry_type||"General");
+
+const date=document.createElement("p");
+date.textContent="Received: "+(e.created_at?new Date(e.created_at).toLocaleString():"Unknown date");
+
+const msgTitle=document.createElement("strong");
+msgTitle.textContent="Message:";
+
+const msg=document.createElement("p");
+msg.textContent=e.message||"No message";
+
+const statusLabel=document.createElement("label");
+statusLabel.textContent="Enquiry Status";
+
+const status=document.createElement("select");
+[
+{value:"new",text:"New"},
+{value:"in_progress",text:"In Progress"},
+{value:"resolved",text:"Resolved"}
+].forEach(o=>{
+const option=document.createElement("option");
+option.value=o.value;
+option.textContent=o.text;
+status.appendChild(option);
+});
+
+status.value=e.status||"new";
+status.onchange=()=>updateEnquiryStatus(e.id,status.value);
+
+const del=document.createElement("button");
+del.className="danger";
+del.textContent="Delete Enquiry";
+del.onclick=()=>deleteEnquiry(e.id);
+
+item.append(name,email,phone,subject,type,date,msgTitle,msg,statusLabel,status,del);
+list.appendChild(item);
+});
+
+}catch(error){
+list.textContent="Could not load enquiries: "+error.message;
+message("enquiryMessage",error.message,"error");
+}
+}
+
+async function updateEnquiryStatus(id,status){
+try{
+const {error}=await client.from("enquiries").update({status:status}).eq("id",id);
+if(error)throw error;
+message("enquiryMessage","Enquiry status updated successfully.","success");
+await loadEnquiries();
+await loadCounts();
+}catch(error){
+message("enquiryMessage","Could not update status: "+error.message,"error");
+await loadEnquiries();
+}
+}
+
+async function deleteEnquiry(id){
+if(!confirm("Permanently delete this enquiry?"))return;
+try{
+const {error}=await client.from("enquiries").delete().eq("id",id);
+if(error)throw error;
+message("enquiryMessage","Enquiry deleted successfully.","success");
+await loadEnquiries();
+await loadCounts();
+}catch(error){
+message("enquiryMessage","Could not delete enquiry: "+error.message,"error");
+}
+}
+
+// COUNTS
+
+async function countRows(table,column,value){
+let query=client.from(table).select("*",{count:"exact",head:true});
+if(column)query=query.eq(column,value);
+const {count,error}=await query;
+if(error)throw error;
+return count||0;
+}
+
+async function loadCounts(){
+try{
+const [f,t,p,c,e]=await Promise.all([
+countRows("founder","is_published",true),
+countRows("team_members",null,null),
+countRows("projects",null,null),
+countRows("courses",null,null),
+countRows("enquiries",null,null)
+]);
+document.getElementById("founderCount").textContent=f;
+document.getElementById("teamCount").textContent=t;
+document.getElementById("projectCount").textContent=p;
+document.getElementById("courseCount").textContent=c;
+document.getElementById("enquiryCount").textContent=e;
+}catch(error){
+console.error("Dashboard counts:",error.message);
+}
+}
+
+// RESTORE SESSION
+
+(async function(){
+try{
+const {data,error}=await client.auth.getSession();
+if(error)throw error;
+if(data.session)await openDashboard(data.session);
+}catch(error){
+console.error("Session restore:",error.message);
+}
+})();
+</script>
+
+</body>
+</html>
