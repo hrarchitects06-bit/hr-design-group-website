@@ -1,0 +1,1297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Community | Connect. Share. Create.</title>
+<meta name="description" content="Welcome to HR Community, a place for architects, students, designers and creatives to connect, share ideas and create together.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#090A18;
+    --navy2:#101329;
+    --purple:#21183B;
+    --purple2:#302052;
+    --gold:#D4AF37;
+    --gold-light:#E8C16A;
+    --cyan:#43E4ED;
+    --white:#F5F5FA;
+    --muted:#A8A9BC;
+    --card:#14182C;
+    --border:rgba(255,255,255,0.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1180px,92%);margin:auto}
+
+/* HEADER */
+
+header{
+    background:rgba(9,10,24,.96);
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:1000;
+    backdrop-filter:blur(15px);
+}
+.navbar{
+    min-height:76px;display:flex;align-items:center;
+    justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{
+    width:43px;height:43px;border:2px solid var(--gold);
+    border-radius:12px;display:grid;place-items:center;
+    color:var(--gold);font-family:'Montserrat',sans-serif;
+    font-weight:800;font-size:17px;
+    box-shadow:0 0 15px rgba(212,175,55,.15);
+}
+.brand-name strong{
+    display:block;font-family:'Montserrat',sans-serif;
+    font-size:15px;letter-spacing:1px;
+}
+.brand-name span{
+    display:block;color:var(--gold);
+    font-size:10px;letter-spacing:2px;
+}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;color:#D6D6E2;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:none;border-radius:8px;padding:12px 19px;
+    font-weight:700;font-size:13px;transition:.3s;
+}
+.btn-gold{
+    color:#151322;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+}
+.btn-gold:hover{
+    box-shadow:0 0 20px rgba(212,175,55,.35);
+    transform:translateY(-2px);
+}
+.btn-outline{border:1px solid var(--cyan);color:var(--cyan);background:transparent}
+.btn-outline:hover{background:rgba(67,228,237,.1)}
+.menu-toggle{
+    display:none;background:transparent;
+    border:1px solid var(--border);color:white;
+    font-size:24px;padding:5px 12px;border-radius:7px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:560px;display:flex;align-items:center;position:relative;
+    background:
+    linear-gradient(90deg,rgba(7,9,25,.97) 0%,rgba(9,10,24,.82) 47%,rgba(9,10,24,.32) 100%),
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85");
+    background-position:center;background-size:cover;
+}
+.hero-content{max-width:670px;padding:90px 0}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:800;margin-bottom:18px}
+.hero h1{
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(36px,6vw,66px);line-height:1.13;margin-bottom:20px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:570px;color:#D3D4E1;font-size:16px;margin-bottom:30px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
+.hero-tagline{margin-top:35px;color:var(--gold-light);font-size:12px;font-weight:800;letter-spacing:5px}
+
+/* GENERAL SECTIONS */
+
+section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading .eyebrow{margin-bottom:10px}
+.section-heading h2{font-family:'Montserrat',sans-serif;font-size:clamp(25px,4vw,37px);margin-bottom:10px}
+.section-heading p{max-width:650px;color:var(--muted);margin:auto;font-size:14px}
+.gold-text{color:var(--gold)}
+
+/* DIVISIONS */
+
+.divisions-section{background:linear-gradient(180deg,#0C0E20,#101329)}
+.division-slider{
+    display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));
+    gap:17px;overflow-x:auto;padding:5px 2px 20px;
+    scrollbar-width:thin;scrollbar-color:var(--purple2) transparent;
+}
+.division-card{min-width:0;background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:.3s}
+.division-card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 10px 30px rgba(67,228,237,.08)}
+.division-image{height:170px;position:relative;overflow:hidden}
+.division-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.division-card:hover .division-image img{transform:scale(1.07)}
+.division-number{position:absolute;top:12px;left:12px;background:rgba(9,10,24,.85);color:var(--gold);padding:5px 10px;border-radius:5px;font-size:11px;font-weight:800}
+.division-info{padding:19px}
+.division-info h3{font-family:'Montserrat',sans-serif;font-size:16px;margin-bottom:8px}
+.division-info p{font-size:12px;color:var(--muted);min-height:57px}
+.division-link{display:inline-block;margin-top:15px;color:var(--cyan);font-size:12px;font-weight:800}
+
+/* COMMUNITY INTRO */
+
+.community-intro{background:var(--navy)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.intro-image{height:370px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.intro-image img{width:100%;height:100%;object-fit:cover}
+.intro-copy h2{font-family:'Montserrat',sans-serif;font-size:32px;line-height:1.25;margin-bottom:18px}
+.intro-copy p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.feature-list{list-style:none;margin:22px 0}
+.feature-list li{margin-bottom:12px;color:#D8D9E5;font-size:14px}
+.feature-list li span{color:var(--cyan);margin-right:10px}
+
+/* DISCUSSIONS */
+
+.discussions-section{background:#101329}
+.discussion-layout{display:grid;grid-template-columns:1.7fr 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:23px}
+.panel h3{font-family:'Montserrat',sans-serif;font-size:17px;margin-bottom:18px}
+.discussion-layout > .panel:first-child{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;align-content:start;
+}
+.discussion-layout > .panel:first-child > h3{grid-column:1/-1;margin-bottom:5px}
+.post-preview{
+    display:flex;flex-direction:column;gap:12px;padding:17px;
+    border:1px solid var(--border);border-radius:10px;
+    background:linear-gradient(145deg,#19172F,#11182B);min-width:0;
+}
+.post-avatar{
+    flex-shrink:0;width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,var(--purple2),#17616A);
+    display:grid;place-items:center;color:var(--cyan);font-weight:800;
+}
+.post-content h4{font-size:14px;margin-bottom:5px}
+.post-content p{color:var(--muted);font-size:12px}
+.post-meta{margin-top:9px;color:var(--cyan);font-size:11px}
+.topic-list{display:flex;flex-wrap:wrap;gap:9px}
+.topic{background:rgba(67,228,237,.08);color:var(--cyan);border:1px solid rgba(67,228,237,.2);border-radius:30px;padding:8px 12px;font-size:11px}
+.side-stat{margin-top:25px;padding-top:18px;border-top:1px solid var(--border)}
+.side-stat strong{display:block;color:var(--gold);font-family:'Montserrat',sans-serif;font-size:25px}
+.side-stat span{color:var(--muted);font-size:12px}
+
+/* FEATURES */
+
+.features-section{background:var(--navy)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.feature-card{background:linear-gradient(145deg,#17172D,#111629);border:1px solid var(--border);border-radius:12px;padding:24px;min-width:0}
+.feature-icon{font-size:27px;margin-bottom:13px}
+.feature-card h3{font-size:15px;margin-bottom:8px}
+.feature-card p{font-size:12px;color:var(--muted)}
+
+/* MEMBERSHIP CTA */
+
+.join-section{
+    padding:75px 0;
+    background:
+    radial-gradient(circle at 15% 50%,rgba(67,228,237,.10),transparent 35%),
+    radial-gradient(circle at 85% 50%,rgba(112,67,190,.20),transparent 35%),
+    #111329;
+}
+.join-box{text-align:center;max-width:750px;margin:auto}
+.join-box h2{font-family:'Montserrat',sans-serif;font-size:clamp(26px,4vw,38px);margin-bottom:13px}
+.join-box p{color:var(--muted);font-size:14px;margin-bottom:25px}
+
+/* ACCOUNT AREA */
+
+.account-section{background:#0D1022}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:950px;margin:auto}
+.account-card{background:#17192F;border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:28px}
+.account-card h3{font-family:'Montserrat',sans-serif;font-size:20px;margin-bottom:8px}
+.account-card > p{color:var(--muted);font-size:13px;margin-bottom:22px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:12px;margin-bottom:7px;color:#D8D9E5}
+.form-group input,.form-group select,.form-group textarea{
+    width:100%;background:#0D1022;border:1px solid rgba(255,255,255,.12);
+    border-radius:7px;padding:12px;color:white;outline:none;
+    font-family:inherit;font-size:13px;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    border-color:var(--cyan);box-shadow:0 0 0 2px rgba(67,228,237,.08);
+}
+.form-group select option{background:#17192F}
+.form-group textarea{min-height:95px;resize:vertical}
+.account-card .btn{width:100%;margin-top:7px}
+.form-note{margin-top:15px;color:var(--muted);font-size:11px;text-align:center}
+.notice{background:rgba(67,228,237,.07);border:1px solid rgba(67,228,237,.2);border-radius:8px;padding:12px;color:#C8EDEF;font-size:12px;margin-top:15px}
+
+/* FORM FEEDBACK */
+
+.form-status{
+    display:none;
+    margin-top:14px;
+    padding:13px;
+    border-radius:8px;
+    font-size:12px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+.form-status.show{display:block}
+.form-status.success{
+    display:block;
+    color:#BDF5D0;
+    background:rgba(46,204,113,.09);
+    border:1px solid rgba(46,204,113,.35);
+}
+.form-status.error{
+    display:block;
+    color:#FFC5C5;
+    background:rgba(255,65,65,.09);
+    border:1px solid rgba(255,65,65,.35);
+}
+.form-status.info{
+    display:block;
+    color:#C8EDEF;
+    background:rgba(67,228,237,.07);
+    border:1px solid rgba(67,228,237,.25);
+}
+.account-card button:disabled{opacity:.6;cursor:not-allowed}
+
+/* PASSWORD RECOVERY */
+
+.forgot-password{
+    display:block;
+    text-align:right;
+    color:var(--cyan);
+    font-size:12px;
+    margin-top:10px;
+    cursor:pointer;
+}
+.forgot-password:hover{
+    color:var(--gold);
+    text-decoration:underline;
+}
+.recovery-panel{
+    display:none;
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+}
+.recovery-panel.show{display:block}
+.recovery-panel h4{
+    font-family:'Montserrat',sans-serif;
+    font-size:17px;
+    margin-bottom:8px;
+}
+.recovery-panel p{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:18px;
+}
+.text-button{
+    display:block;
+    background:none;
+    border:none;
+    color:var(--cyan);
+    font-size:12px;
+    margin:16px auto 0;
+}
+.text-button:hover{color:var(--gold);text-decoration:underline}
+
+/* FOOTER */
+
+footer{background:#070813;border-top:1px solid var(--border);padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;margin-bottom:35px}
+.footer-about p{max-width:350px;color:var(--muted);font-size:12px;margin-top:15px}
+.footer-column h4{color:var(--gold);font-size:13px;margin-bottom:15px}
+.footer-column a{display:block;color:var(--muted);font-size:12px;margin-bottom:10px}
+.footer-column a:hover{color:var(--cyan)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:18px;text-align:center;color:#77798F;font-size:11px}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+    .nav-links{gap:14px}
+    .nav-links a{font-size:12px}
+    .nav-actions .btn{padding:10px 12px;font-size:11px}
+    .division-slider{grid-template-columns:repeat(5,240px)}
+}
+@media(max-width:760px){
+    .navbar{min-height:68px}
+    .menu-toggle{display:block}
+    .nav-links{
+        display:none;position:absolute;top:68px;left:0;width:100%;
+        padding:20px 5%;background:#101329;
+        border-bottom:1px solid var(--border);
+        flex-direction:column;align-items:flex-start;gap:17px;
+    }
+    .nav-links.show{display:flex}
+    .nav-actions{display:none}
+    .hero{min-height:520px;background-position:58% center}
+    .hero-content{padding:75px 0}
+    .hero p{font-size:14px}
+    .hero-tagline{font-size:10px;letter-spacing:3px}
+    section{padding:65px 0}
+    .division-slider{grid-template-columns:repeat(5,250px);gap:13px}
+    .intro-grid{grid-template-columns:1fr;gap:28px}
+    .intro-image{height:270px}
+    .intro-copy h2{font-size:27px}
+    .discussion-layout{grid-template-columns:1fr}
+    .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .account-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-about{grid-column:1/-1}
+}
+@media(max-width:450px){
+    .brand-name strong{font-size:12px}
+    .brand-name span{font-size:9px}
+    .brand-logo{width:38px;height:38px}
+    .hero h1{font-size:37px}
+    .hero-buttons .btn{padding:12px 14px;font-size:11px}
+    .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .feature-card{padding:15px 12px}
+    .feature-card h3{font-size:13px}
+    .feature-card p{font-size:11px}
+    .feature-icon{font-size:23px}
+    .discussion-layout > .panel:first-child{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;padding:14px;
+    }
+    .post-preview{padding:12px 10px;gap:9px}
+    .post-content h4{font-size:12px}
+    .post-content p{font-size:11px}
+    .post-meta{font-size:10px}
+    .post-avatar{width:36px;height:36px;font-size:12px}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-about{grid-column:auto}
+    .account-card{padding:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+    <a href="#home" class="brand">
+        <div class="brand-logo">HR</div>
+        <div class="brand-name">
+            <strong>HR COMMUNITY</strong>
+            <span>CONNECT • SHARE • CREATE</span>
+        </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#divisions">Divisions</a>
+        <a href="#discussions">Discussions</a>
+        <a href="#features">Features</a>
+        <a href="#join">Membership</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="#signin" class="btn btn-outline">Sign In</a>
+        <a href="#register" class="btn btn-gold">Join Community</a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+    <div class="hero-content">
+        <div class="eyebrow">WELCOME TO HR COMMUNITY</div>
+        <h1>Where Creative Minds <span>Connect & Grow.</span></h1>
+        <p>
+            A community for architects, students, designers and creative
+            minds to exchange knowledge, showcase projects, discover
+            opportunities and build meaningful connections.
+        </p>
+        <div class="hero-buttons">
+            <a href="#register" class="btn btn-gold">Join HR Community</a>
+            <a href="#register" class="btn btn-outline">Create Account</a>
+            <a href="#signin" class="btn btn-outline">Sign In</a>
+        </div>
+        <div class="hero-tagline">CONNECT • SHARE • CREATE</div>
+    </div>
+</div>
+</section>
+
+<section class="divisions-section" id="divisions">
+<div class="container">
+    <div class="section-heading">
+        <div class="eyebrow">FIND YOUR SPACE</div>
+        <h2>Explore Our <span class="gold-text">Divisions</span></h2>
+        <p>Discover dedicated spaces for learning, sharing ideas, discussing projects and connecting with other members.</p>
+    </div>
+
+    <div class="division-slider">
+        <article class="division-card">
+            <div class="division-image">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt="Architectural drawings and design workspace" loading="lazy">
+                <span class="division-number">01</span>
+            </div>
+            <div class="division-info">
+                <h3>Architecture Hub</h3>
+                <p>Discuss architectural ideas, design approaches, building concepts and professional practice.</p>
+                <a href="#register" class="division-link">Explore Division →</a>
+            </div>
+        </article>
+
+        <article class="division-card">
+            <div class="division-image">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=85" alt="Students studying and learning together" loading="lazy">
+                <span class="division-number">02</span>
+            </div>
+            <div class="division-info">
+                <h3>Student Corner</h3>
+                <p>Connect with fellow students, share academic experiences and get learning support.</p>
+                <a href="#register" class="division-link">Explore Division →</a>
+            </div>
+        </article>
+
+        <article class="division-card">
+            <div class="division-image">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Computer workstation" loading="lazy">
+                <span class="division-number">03</span>
+            </div>
+            <div class="division-info">
+                <h3>Revit & Lumion Room</h3>
+                <p>Share software knowledge, ask technical questions and improve your digital design skills.</p>
+                <a href="#register" class="division-link">Explore Division →</a>
+            </div>
+        </article>
+
+        <article class="division-card">
+            <div class="division-image">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Modern architectural project" loading="lazy">
+                <span class="division-number">04</span>
+            </div>
+            <div class="division-info">
+                <h3>Project Showcase</h3>
+                <p>Present your designs, receive feedback and celebrate creative achievements.</p>
+                <a href="#register" class="division-link">Explore Division →</a>
+            </div>
+        </article>
+
+        <article class="division-card">
+            <div class="division-image">
+                <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80" alt="People gathered together in discussion" loading="lazy">
+                <span class="division-number">05</span>
+            </div>
+            <div class="division-info">
+                <h3>General Lounge</h3>
+                <p>Meet new people, exchange everyday ideas and take part in community conversations.</p>
+                <a href="#register" class="division-link">Explore Division →</a>
+            </div>
+        </article>
+    </div>
+</div>
+</section>
+
+<section class="community-intro">
+<div class="container intro-grid">
+    <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Creative professionals gathered around a table discussing ideas" loading="lazy">
+    </div>
+    <div class="intro-copy">
+        <div class="eyebrow">MORE THAN A COMMUNITY</div>
+        <h2>One Community. <span class="gold-text">Endless Possibilities.</span></h2>
+        <p>HR Community brings people together to learn, collaborate and grow. Whether you are a student, an emerging designer or an experienced professional, there is a place for you.</p>
+        <ul class="feature-list">
+            <li><span>✦</span> Connect with creative professionals.</li>
+            <li><span>✦</span> Share your projects and experiences.</li>
+            <li><span>✦</span> Learn new skills and exchange knowledge.</li>
+            <li><span>✦</span> Discover opportunities and collaborators.</li>
+            <li><span>✦</span> Build your professional portfolio.</li>
+        </ul>
+        <a href="#register" class="btn btn-gold">Become a Member</a>
+    </div>
+</div>
+</section>
+
+<section class="discussions-section" id="discussions">
+<div class="container">
+    <div class="section-heading">
+        <div class="eyebrow">THE COMMUNITY SPACE</div>
+        <h2>Community <span class="gold-text">Discussions</span></h2>
+        <p>A place where members can exchange ideas, ask questions and take part in meaningful conversations.</p>
+    </div>
+
+    <div class="discussion-layout">
+        <div class="panel">
+            <h3>Recent Discussions</h3>
+            <div class="post-preview">
+                <div class="post-avatar">AH</div>
+                <div class="post-content">
+                    <h4>Architecture Hub</h4>
+                    <p>What do you think makes a building design both functional and visually appealing?</p>
+                    <div class="post-meta">Discussion preview · Join to participate</div>
+                </div>
+            </div>
+            <div class="post-preview">
+                <div class="post-avatar">SC</div>
+                <div class="post-content">
+                    <h4>Student Corner</h4>
+                    <p>Students, how do you manage your design studio projects and deadlines?</p>
+                    <div class="post-meta">Discussion preview · Join to participate</div>
+                </div>
+            </div>
+            <div class="post-preview">
+                <div class="post-avatar">RL</div>
+                <div class="post-content">
+                    <h4>Revit & Lumion Room</h4>
+                    <p>Share your favourite tips for improving architectural visualisation.</p>
+                    <div class="post-meta">Discussion preview · Join to participate</div>
+                </div>
+            </div>
+            <div class="post-preview">
+                <div class="post-avatar">PS</div>
+                <div class="post-content">
+                    <h4>Project Showcase</h4>
+                    <p>What project are you currently working on? We would love to see your ideas.</p>
+                    <div class="post-meta">Discussion preview · Join to participate</div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="panel">
+            <h3>Popular Topics</h3>
+            <div class="topic-list">
+                <span class="topic">Architecture</span>
+                <span class="topic">Interior Design</span>
+                <span class="topic">Revit</span>
+                <span class="topic">Lumion</span>
+                <span class="topic">3D Visualisation</span>
+                <span class="topic">Building Technology</span>
+                <span class="topic">Student Projects</span>
+                <span class="topic">Collaboration</span>
+            </div>
+            <div class="side-stat">
+                <strong>5</strong>
+                <span>Dedicated Community Divisions</span>
+            </div>
+            <div class="side-stat">
+                <strong>∞</strong>
+                <span>Opportunities to Connect and Grow</span>
+            </div>
+        </aside>
+    </div>
+</div>
+</section>
+
+<section class="features-section" id="features">
+<div class="container">
+    <div class="section-heading">
+        <div class="eyebrow">BUILT FOR CONNECTION</div>
+        <h2>Discover What You Can <span class="gold-text">Do</span></h2>
+        <p>HR Community is designed to become more than a discussion platform. It is a place to build your professional journey.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon">👤</div><h3>Professional Profiles</h3><p>Build a profile showcasing your skills, qualifications, experience and projects.</p></div>
+        <div class="feature-card"><div class="feature-icon">💬</div><h3>Private Messaging</h3><p>Connect privately with other approved members and exchange messages and project files.</p></div>
+        <div class="feature-card"><div class="feature-icon">🤝</div><h3>Project Collaboration</h3><p>Find teammates, share ideas and work together on creative projects.</p></div>
+        <div class="feature-card"><div class="feature-icon">📚</div><h3>Resource Library</h3><p>Discover learning materials, useful resources, tutorials and design references.</p></div>
+        <div class="feature-card"><div class="feature-icon">🏆</div><h3>Member Recognition</h3><p>Celebrate contributions through achievements, verification badges and community rankings.</p></div>
+        <div class="feature-card"><div class="feature-icon">💼</div><h3>Jobs & Opportunities</h3><p>Discover career opportunities, internships, freelance work and professional connections.</p></div>
+        <div class="feature-card"><div class="feature-icon">📅</div><h3>Events & Workshops</h3><p>Keep up with community events, training sessions and professional workshops.</p></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><h3>Polls & Voting</h3><p>Share opinions, participate in polls and help shape community conversations.</p></div>
+        <div class="feature-card"><div class="feature-icon">🔔</div><h3>Activity Notifications</h3><p>Stay informed about comments, replies, follows, messages and other community activity.</p></div>
+    </div>
+</div>
+</section>
+
+<section class="join-section" id="join">
+<div class="container join-box">
+    <div class="eyebrow">YOUR COMMUNITY IS WAITING</div>
+    <h2>Your Ideas Deserve <span class="gold-text">A Community.</span></h2>
+    <p>Become part of a growing network of creative minds. Connect with people who share your passion for learning, design, architecture and innovation.</p>
+    <a href="#register" class="btn btn-gold">Become a Member</a>
+</div>
+</section>
+
+<section class="account-section" id="register">
+<div class="container">
+    <div class="section-heading">
+        <div class="eyebrow">GET STARTED</div>
+        <h2>Join <span class="gold-text">HR Community</span></h2>
+        <p>Create your account and apply to become a member. Membership will require approval.</p>
+    </div>
+
+    <div class="account-grid">
+        <div class="account-card">
+            <h3>Create Account</h3>
+            <p>Complete your details to apply for community membership.</p>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="profession">Profession / Student Status</label>
+                    <input type="text" id="profession" placeholder="e.g. Architect, Student, Designer" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input type="text" id="country" placeholder="Enter your country" autocomplete="country-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Why do you want to join HR Community?</label>
+                    <textarea id="reason" placeholder="Tell us a little about yourself and why you want to join..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold" id="registerButton">Apply for Membership</button>
+                <div class="form-note">Your application will be reviewed before membership is approved.</div>
+                <div class="form-status" id="registerStatus" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="notice">
+                <strong>Membership approval:</strong>
+                Community access is reserved for approved members.
+            </div>
+        </div>
+
+        <div class="account-card" id="signin">
+            <h3>Welcome Back</h3>
+            <p>Already a member? Sign in to access your community.</p>
+
+            <form id="signinForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email address" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                    <a href="#" class="forgot-password" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-outline" id="signinButton">Sign In</button>
+                <div class="form-note">Only approved community members will be able to access member-only areas.</div>
+                <div class="form-status" id="signinStatus" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="recovery-panel" id="recoveryPanel">
+                <h4 id="recoveryHeading">Create a New Password</h4>
+                <p id="recoveryDescription">Enter a new password for your HR Community account.</p>
+
+                <form id="recoveryForm">
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter your new password" minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Confirm New Password</label>
+                        <input type="password" id="confirmNewPassword" placeholder="Enter your new password again" minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" id="recoveryButton">Update Password</button>
+                    <div class="form-status" id="recoveryStatus" role="status" aria-live="polite"></div>
+                </form>
+
+                <button type="button" class="text-button" id="backToSignin">Back to Sign In</button>
+            </div>
+
+            <div class="notice">
+                New here? Complete the Create Account form to apply for membership.
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+    <div class="footer-grid">
+        <div class="footer-about">
+            <a href="#home" class="brand">
+                <div class="brand-logo">HR</div>
+                <div class="brand-name">
+                    <strong>HR COMMUNITY</strong>
+                    <span>CONNECT • SHARE • CREATE</span>
+                </div>
+            </a>
+            <p>A community connecting architects, students, designers and creative minds through knowledge, collaboration and shared opportunities.</p>
+        </div>
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="#home">Home</a>
+            <a href="#divisions">Our Divisions</a>
+            <a href="#discussions">Discussions</a>
+            <a href="#features">Community Features</a>
+        </div>
+        <div class="footer-column">
+            <h4>Get Connected</h4>
+            <a href="#register">Create Account</a>
+            <a href="#signin">Sign In</a>
+            <a href="#join">Become a Member</a>
+            <a href="index.html">HR Design Group</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © <span id="currentYear"></span> HR Community. All Rights Reserved.
+        <br>A division of HR Design Group.
+    </div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// ==========================================
+// HR COMMUNITY - SUPABASE CONFIGURATION
+// ==========================================
+
+const SUPABASE_URL = "https://vusdfdgsvzyopzhfphed.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_f-7DZA4zTO6jcZDxyUpxEg_zwposACV";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+// FIXED PASSWORD RECOVERY REDIRECT
+// Always return to the live HR Community page.
+
+const RECOVERY_REDIRECT_URL =
+    "https://hr-design-group.netlify.app/community.html#reset-password";
+
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function(){
+    navLinks.classList.toggle("show");
+    menuToggle.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
+});
+
+// ==========================================
+// FOOTER YEAR
+// ==========================================
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+// ==========================================
+// FORM STATUS HELPER
+// ==========================================
+
+function showFormStatus(element, message, type){
+    element.textContent = message;
+    element.className = "form-status show " + type;
+}
+
+function clearFormStatus(element){
+    element.textContent = "";
+    element.className = "form-status";
+}
+
+function setButtonLoading(button, loading, originalText){
+    button.disabled = loading;
+    button.textContent = loading ? "Please wait..." : originalText;
+}
+
+// ==========================================
+// FORM ELEMENTS
+// ==========================================
+
+const registerForm = document.getElementById("registerForm");
+const registerButton = document.getElementById("registerButton");
+const registerStatus = document.getElementById("registerStatus");
+
+const signinForm = document.getElementById("signinForm");
+const signinButton = document.getElementById("signinButton");
+const signinStatus = document.getElementById("signinStatus");
+
+const forgotPasswordLink =
+    document.getElementById("forgotPasswordLink");
+
+const recoveryPanel =
+    document.getElementById("recoveryPanel");
+
+const recoveryForm =
+    document.getElementById("recoveryForm");
+
+const recoveryButton =
+    document.getElementById("recoveryButton");
+
+const recoveryStatus =
+    document.getElementById("recoveryStatus");
+
+const recoveryHeading =
+    document.getElementById("recoveryHeading");
+
+const recoveryDescription =
+    document.getElementById("recoveryDescription");
+
+const backToSignin =
+    document.getElementById("backToSignin");
+
+// ==========================================
+// SHOW PASSWORD RECOVERY PANEL
+// ==========================================
+
+function showRecoveryPanel(){
+    recoveryPanel.classList.add("show");
+    signinForm.style.display = "none";
+
+    recoveryHeading.textContent = "Create a New Password";
+    recoveryDescription.textContent =
+        "Enter a new password for your HR Community account.";
+
+    clearFormStatus(recoveryStatus);
+
+    document.getElementById("signin").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+// ==========================================
+// RETURN TO NORMAL SIGN-IN
+// ==========================================
+
+function showSigninPanel(){
+    recoveryPanel.classList.remove("show");
+    signinForm.style.display = "block";
+
+    clearFormStatus(recoveryStatus);
+
+    recoveryForm.reset();
+}
+
+// ==========================================
+// DETECT SUPABASE PASSWORD RECOVERY LINK
+// ==========================================
+
+supabaseClient.auth.onAuthStateChange(function(event, session){
+
+    if(event === "PASSWORD_RECOVERY"){
+        showRecoveryPanel();
+    }
+
+});
+
+// Also handle a page opened directly with the recovery URL.
+
+if(window.location.hash.includes("type=recovery") ||
+   window.location.hash.includes("reset-password")){
+
+    setTimeout(function(){
+        showRecoveryPanel();
+    }, 500);
+}
+
+// ==========================================
+// REGISTRATION
+// ==========================================
+
+registerForm.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    clearFormStatus(registerStatus);
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const profession = document.getElementById("profession").value.trim();
+    const country = document.getElementById("country").value.trim();
+    const reason = document.getElementById("reason").value.trim();
+
+    if(!fullName || !email || !password || !profession || !country || !reason){
+        showFormStatus(registerStatus, "Please complete every field before submitting.", "error");
+        return;
+    }
+
+    if(password.length < 8){
+        showFormStatus(registerStatus, "Your password must contain at least 8 characters.", "error");
+        return;
+    }
+
+    setButtonLoading(registerButton, true, "Apply for Membership");
+
+    try{
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName,
+                    profession: profession,
+                    country: country,
+                    reason: reason
+                }
+            }
+        });
+
+        if(error){
+            throw error;
+        }
+
+        if(data.user){
+            showFormStatus(
+                registerStatus,
+                "Your account registration has been received. Please check your email and follow the confirmation link. Your membership application will be created automatically and will remain subject to admin approval.",
+                "success"
+            );
+
+            registerForm.reset();
+        }else{
+            showFormStatus(
+                registerStatus,
+                "Registration was submitted, but we could not confirm the account response. Please check your email before trying again.",
+                "info"
+            );
+        }
+
+    }catch(error){
+        console.error("Registration error:", error);
+
+        let message = error.message || "Something went wrong during registration.";
+
+        if(message.toLowerCase().includes("already registered")){
+            message = "An account with this email address already exists. Please sign in instead.";
+        }else if(message.toLowerCase().includes("password")){
+            message = "The password was not accepted. Please use at least 8 characters.";
+        }else if(message.toLowerCase().includes("rate limit")){
+            message = "Too many registration attempts. Please wait a while and try again.";
+        }
+
+        showFormStatus(registerStatus, message, "error");
+
+    }finally{
+        setButtonLoading(registerButton, false, "Apply for Membership");
+    }
+});
+
+// ==========================================
+// FORGOT PASSWORD - SEND RECOVERY EMAIL
+// ==========================================
+
+forgotPasswordLink.addEventListener("click", async function(event){
+    event.preventDefault();
+
+    clearFormStatus(signinStatus);
+
+    const email = document.getElementById("loginEmail").value.trim();
+
+    if(!email){
+        showFormStatus(
+            signinStatus,
+            "Please enter your email address in the Email Address field first. Then tap Forgot Password again.",
+            "error"
+        );
+
+        document.getElementById("loginEmail").focus();
+        return;
+    }
+
+    const originalText = forgotPasswordLink.textContent;
+
+    forgotPasswordLink.style.pointerEvents = "none";
+    forgotPasswordLink.textContent = "Sending recovery email...";
+
+    try{
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(email, {
+                redirectTo: RECOVERY_REDIRECT_URL
+            });
+
+        if(error){
+            throw error;
+        }
+
+        showFormStatus(
+            signinStatus,
+            "If an account exists for this email address, a password recovery link has been requested. Check your inbox and spam folder. Open the link using the same browser where you use HR Community.",
+            "success"
+        );
+
+    }catch(error){
+        console.error("Password recovery request error:", error);
+
+        let message =
+            error.message || "We could not send the password recovery request.";
+
+        if(message.toLowerCase().includes("rate limit")){
+            message = "Too many recovery requests. Please wait a while before trying again.";
+        }
+
+        showFormStatus(signinStatus, message, "error");
+
+    }finally{
+        forgotPasswordLink.style.pointerEvents = "auto";
+        forgotPasswordLink.textContent = originalText;
+    }
+});
+
+// ==========================================
+// UPDATE PASSWORD AFTER RECOVERY LINK
+// ==========================================
+
+recoveryForm.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    clearFormStatus(recoveryStatus);
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmNewPassword =
+        document.getElementById("confirmNewPassword").value;
+
+    if(newPassword.length < 8){
+        showFormStatus(
+            recoveryStatus,
+            "Your new password must contain at least 8 characters.",
+            "error"
+        );
+        return;
+    }
+
+    if(newPassword !== confirmNewPassword){
+        showFormStatus(
+            recoveryStatus,
+            "The two passwords do not match. Please check and try again.",
+            "error"
+        );
+        return;
+    }
+
+    setButtonLoading(recoveryButton, true, "Update Password");
+
+    try{
+        const { error } = await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+        if(error){
+            throw error;
+        }
+
+        showFormStatus(
+            recoveryStatus,
+            "Your password has been updated successfully. You can now sign in using your new password.",
+            "success"
+        );
+
+        recoveryForm.reset();
+
+        await supabaseClient.auth.signOut();
+
+        setTimeout(function(){
+            showSigninPanel();
+
+            showFormStatus(
+                signinStatus,
+                "Password updated successfully. Please sign in with your new password.",
+                "success"
+            );
+
+            document.getElementById("signin").scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+        }, 1800);
+
+    }catch(error){
+        console.error("Password update error:", error);
+
+        let message =
+            error.message || "We could not update your password.";
+
+        if(
+            message.toLowerCase().includes("expired") ||
+            message.toLowerCase().includes("invalid")
+        ){
+            message =
+                "This recovery link may have expired or already been used. Please request a new password recovery email.";
+        }
+
+        showFormStatus(recoveryStatus, message, "error");
+
+    }finally{
+        setButtonLoading(recoveryButton, false, "Update Password");
+    }
+});
+
+// ==========================================
+// BACK TO SIGN IN
+// ==========================================
+
+backToSignin.addEventListener("click", function(){
+    showSigninPanel();
+});
+
+// ==========================================
+// SIGN IN AND MEMBERSHIP APPROVAL CHECK
+// ==========================================
+
+signinForm.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    clearFormStatus(signinStatus);
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    setButtonLoading(signinButton, true, "Sign In");
+
+    let signedIn = false;
+
+    try{
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if(error){
+            throw error;
+        }
+
+        if(!data.user){
+            throw new Error("We could not verify your account. Please try again.");
+        }
+
+        signedIn = true;
+
+        const { data: application, error: applicationError } =
+            await supabaseClient
+                .from("community_applications")
+                .select("status")
+                .eq("user_id", data.user.id)
+                .maybeSingle();
+
+        if(applicationError){
+            throw new Error(
+                "Your account was authenticated, but we could not verify your membership application. Please try again later."
+            );
+        }
+
+        if(application && application.status === "rejected"){
+            await supabaseClient.auth.signOut();
+            signedIn = false;
+
+            showFormStatus(
+                signinStatus,
+                "Your membership application was not approved. Please contact the HR Community administrators if you need assistance.",
+                "error"
+            );
+            return;
+        }
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("community_profiles")
+                .select("account_status")
+                .eq("user_id", data.user.id)
+                .maybeSingle();
+
+        if(profileError){
+            throw new Error(
+                "We could not verify your membership access. Please try again later."
+            );
+        }
+
+        if(!profile){
+            await supabaseClient.auth.signOut();
+            signedIn = false;
+
+            showFormStatus(
+                signinStatus,
+                "Your account was found, but your community profile is not available yet. Please contact the administrators.",
+                "error"
+            );
+            return;
+        }
+
+        if(profile.account_status === "active"){
+            showFormStatus(
+                signinStatus,
+                "Welcome back! Your account is approved and your sign-in was successful. The member dashboard is the next development stage.",
+                "success"
+            );
+            signinForm.reset();
+            return;
+        }
+
+        await supabaseClient.auth.signOut();
+        signedIn = false;
+
+        if(profile.account_status === "pending"){
+            showFormStatus(
+                signinStatus,
+                "Your membership application is still awaiting admin approval. You will be able to access member-only areas once it is approved.",
+                "info"
+            );
+        }else if(profile.account_status === "suspended"){
+            showFormStatus(
+                signinStatus,
+                "Your community account is currently suspended. Please contact the HR Community administrators for assistance.",
+                "error"
+            );
+        }else if(profile.account_status === "banned"){
+            showFormStatus(
+                signinStatus,
+                "This community account has been restricted. Please contact the HR Community administrators if you believe this is a mistake.",
+                "error"
+            );
+        }else{
+            showFormStatus(
+                signinStatus,
+                "Your membership status could not be confirmed. Please contact the HR Community administrators.",
+                "error"
+            );
+        }
+
+    }catch(error){
+        console.error("Sign-in error:", error);
+
+        if(signedIn){
+            await supabaseClient.auth.signOut();
+        }
+
+        let message = error.message || "Unable to sign in. Please try again.";
+
+        if(
+            message.toLowerCase().includes("email not confirmed") ||
+            message.toLowerCase().includes("email_not_confirmed")
+        ){
+            message = "Your email address has not been confirmed yet. Please check your inbox and click the confirmation link before signing in.";
+        }else if(
+            message.toLowerCase().includes("invalid login credentials")
+        ){
+            message = "The email address or password is incorrect. Please check your details and try again.";
+        }
+
+        showFormStatus(signinStatus, message, "error");
+
+    }finally{
+        setButtonLoading(signinButton, false, "Sign In");
+    }
+});
+</script>
+
+</body>
+</html>
